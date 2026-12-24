@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Feedback | INK Marketplace</title>
+  <style>
+    :root { color-scheme:dark; font-family: system-ui, sans-serif; background:#191b16; color:#f1eadb; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:radial-gradient(ellipse at 80% 0%,#303b26 0%,transparent 55%),#191b16; }
+    header { max-width:1000px; padding:24px; margin:auto; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+    .brand { color:#a7e477; font-weight:800; font-size:24px; letter-spacing:.07em; text-decoration:none; }
+    nav { display:flex; gap:20px; flex-wrap:wrap; } nav a { color:#eee7d9; text-decoration:none; } a:hover { text-decoration:underline; }
+    main { max-width:700px; margin:32px auto 64px; padding:0 20px; }
+    .panel { padding:clamp(20px,5vw,40px); border:1px solid #515748; background:#23251e; border-radius:20px; box-shadow:0 18px 50px #0003; }
+    h1 { margin:0 0 10px; font-family:Georgia,serif; font-size:clamp(32px,6vw,45px); font-weight:400; }
+    .intro { margin:0 0 26px; color:#c2c5b7; line-height:1.6; }
+    label, legend { font-size:14px; font-weight:650; color:#e5ebd9; display:block; margin-bottom:8px; }
+    .field { margin-bottom:20px; }
+    input,select,textarea { width:100%; padding:12px 14px; border:1px solid #697060; border-radius:10px; color:#f1eadb; background:#30332a; font:inherit; }
+    input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible { outline:2px solid #a7e477; outline-offset:3px; }
+    textarea { resize:vertical; min-height:132px; }
+    .hint { color:#c2c5b7; font-size:12px; margin:6px 0 0; display:flex; justify-content:space-between; gap:8px; }
+    button { width:100%; background:#a7e477; color:#182016; border:0; border-radius:22px; padding:14px; font:inherit; font-weight:800; cursor:pointer; }
+    button:disabled { opacity:.6; cursor:wait; }
+    #status { margin:14px 0 0; font-size:14px; line-height:1.5; }
+    #status:empty { display:none; }
+    #status[data-kind="success"] { color:#b6ed95; } #status[data-kind="error"] { color:#ffb2a8; }
+    footer { color:#b1b5a6; font-size:13px; text-align:center; padding:0 20px 30px; }
+    @media(max-width:500px) { header { padding:20px; } main { margin-top:12px; } nav { gap:12px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">INK</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Buy Components</a>
+      <a href="index.html#sell">Sell</a>
+    </nav>
+  </header>
+  <main>
+    <section class="panel" aria-labelledby="feedback-title">
+      <h1 id="feedback-title">Share your feedback</h1>
+      <p class="intro">Tell us about your experience buying or selling components on INK. Your feedback will be visible to the marketplace administrator.</p>
+      <form id="feedback-form">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" minlength="2" maxlength="80" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="role">I am a</label>
+          <select id="role" name="role" required>
+            <option value="">Select your role</option>
+            <option value="buyer">Buyer</option>
+            <option value="seller">Seller</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="rating">Overall experience</label>
+          <select id="rating" name="rating" required>
+            <option value="">Select a rating</option>
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Average</option>
+            <option value="2">2 - Poor</option>
+            <option value="1">1 - Very poor</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Your feedback</label>
+          <textarea id="message" name="message" maxlength="1000" required placeholder="What worked well? What should we improve?"></textarea>
+          <p class="hint"><span>Do not include passwords or payment details.</span><span id="count">0 / 1000</span></p>
+        </div>
+        <button id="submit" type="submit">Submit feedback</button>
+        <p id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer>INK | The student marketplace</footer>
+  <script>
+    (() => {
+      "use strict";
+      const form = document.getElementById("feedback-form");
+      const message = document.getElementById("message");
+      const count = document.getElementById("count");
+      const status = document.getElementById("status");
+      const submit = document.getElementById("submit");
+      const updateCount = () => { count.textContent = message.value.length + " / 1000"; };
+      message.addEventListener("input", updateCount);
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
+        if (submit.disabled) return;
+        const fd = new FormData(form);
+        const payload = { name: String(fd.get("name")).trim(), role: fd.get("role"), rating: Number(fd.get("rating")), message: String(fd.get("message")).trim() };
+        if (payload.name.length < 2 || !payload.message) {
+          status.dataset.kind = "error";
+          status.textContent = "Enter your name and feedback.";
+          return;
+        }
+        submit.disabled = true;
+        submit.textContent = "Submitting...";
+        status.textContent = "";
+        try {
+          const response = await fetch("/api/feedback", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify(payload)
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok || !data.success) throw new Error(data.message || "Could not submit feedback.");
+          form.reset();
+          updateCount();
+          status.dataset.kind = "success";
+          status.textContent = data.message;
+        } catch (error) {
+          status.dataset.kind = "error";
+          status.textContent = error.message || "Could not submit feedback. Please try again.";
+        } finally {
+          submit.disabled = false;
+          submit.textContent = "Submit feedback";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1425 @@
+/* =========================================================
+   RASSAM — BUY / PRODUCT PAGE (Sakura bonsai theme)
+   Loads after style.css. Everything is scoped to body.buy-page,
+   so no other page is affected.
+   Colour roles (chosen for contrast on the cream panel):
+     rose   #a63f68  headings, price, primary Buy Now button
+     pink   #e879a0  glow, borders, decoration
+     sage   #4f7059  body copy, secondary "Stash it" button
+     ink    #3a2a31  main text, toast
+========================================================= */
+
+body.buy-page {
+  --bp-ink: #3a2a31;
+  --bp-rose: #a63f68;
+  --bp-rose-dark: #8f2f58;
+  --bp-pink: #e879a0;
+  --bp-pink-soft: #ffd9e7;
+  --bp-sage: #4f7059;
+  --bp-sage-soft: #e6efe1;
+  --bp-sage-line: #86a68f;
+  --bp-cream: #fff8f0;
+  --bp-beige: #f5e9dc;
+  --bp-line: rgba(232, 121, 160, 0.45);
+
+  min-height: 100vh;
+  color: var(--bp-ink);
+  color-scheme: light;
+  font-family: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  /* If images/sakura-bonsai.png is missing, the last gradient layer still shows. */
+  background:
+    linear-gradient(rgba(246, 225, 218, 0.5), rgba(255, 224, 237, 0.5)),
+    url("./images/sakura-bonsai.png") center / cover fixed no-repeat,
+    linear-gradient(135deg, #fdeeee, #f6e8d7 55%, #ffdde9);
+}
+
+/* ── Header ───────────────────────────────────────────── */
+body.buy-page .buy-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 248, 240, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--bp-line);
+}
+
+body.buy-page .buy-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 28px;
+}
+
+body.buy-page .buy-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--bp-ink);
+}
+
+body.buy-page .buy-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(135deg, #ee89ac, #c9507f);
+  font:
+    600 21px "Cormorant Garamond",
+    Georgia,
+    serif;
+}
+
+body.buy-page .buy-brand-text {
+  display: flex;
+  flex-direction: column;
+  font:
+    700 15px/1.15 "DM Sans",
+    sans-serif;
+  letter-spacing: 0.1em;
+}
+
+body.buy-page .buy-brand-text small {
+  color: var(--bp-sage);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+body.buy-page .buy-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.buy-page .buy-nav-links a,
+body.buy-page .buy-nav-links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  color: var(--bp-ink);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(58, 42, 49, 0.18);
+  border-radius: 999px;
+  font:
+    600 13px "DM Sans",
+    sans-serif;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    color 0.18s,
+    border-color 0.18s;
+}
+
+body.buy-page .buy-nav-links a:hover,
+body.buy-page .buy-nav-links button:hover {
+  color: #fff;
+  background: var(--bp-rose);
+  border-color: var(--bp-rose);
+}
+
+body.buy-page .buy-stash-link .stash-count {
+  min-width: 22px;
+  height: 22px;
+  color: #fff;
+  background: #c9507f;
+}
+
+/* ── Main + navigation buttons ────────────────────────── */
+body.buy-page .buy-main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 8px 28px 80px;
+}
+
+body.buy-page .buy-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0 14px;
+}
+
+body.buy-page .buy-navigation a {
+  display: inline-flex;
+  min-width: 140px;
+  min-height: 50px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  color: #fff;
+  background: linear-gradient(120deg, #e07aa1, #b8456f);
+  border: 1px solid #fff;
+  border-radius: 999px;
+  box-shadow:
+    0 0 12px rgba(232, 121, 160, 0.5),
+    0 0 28px rgba(232, 121, 160, 0.2);
+  font-size: 1rem;
+  font-weight: 700;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s;
+}
+
+body.buy-page .buy-navigation a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 24px rgba(232, 121, 160, 0.65);
+}
+
+body.buy-page .buy-topline {
+  margin: 0 0 16px;
+}
+
+body.buy-page .buy-page-label {
+  color: var(--bp-sage);
+  font:
+    600 11px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.16em;
+}
+
+/* ── Loading + error ──────────────────────────────────── */
+body.buy-page .buy-loading,
+body.buy-page .buy-error {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--bp-rose);
+  background: rgba(255, 246, 237, 0.95);
+  border: 1px solid var(--bp-line);
+  border-radius: 16px;
+}
+
+body.buy-page .buy-loading p,
+body.buy-page .buy-error p {
+  color: var(--bp-sage);
+}
+
+body.buy-page .buy-loader {
+  display: block;
+  width: 30px;
+  height: 30px;
+  margin: 0 auto 16px;
+  border: 2px solid var(--bp-pink-soft);
+  border-top-color: var(--bp-rose);
+  border-radius: 50%;
+  animation: buySpin 0.8s linear infinite;
+}
+
+body.buy-page .buy-error-symbol {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 14px;
+  color: #fff;
+  background: var(--bp-rose);
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+body.buy-page .buy-error h2 {
+  margin: 0 0 10px;
+  color: var(--bp-rose);
+  font:
+    600 32px "Cormorant Garamond",
+    Georgia,
+    serif;
+}
+
+@keyframes buySpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Product panel ────────────────────────────────────── */
+body.buy-page .buy-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+  gap: clamp(28px, 5vw, 70px);
+  align-items: start;
+  padding: clamp(22px, 4vw, 48px);
+  background: rgba(255, 248, 240, 0.92);
+  border: 1px solid var(--bp-line);
+  border-radius: 28px;
+  box-shadow:
+    0 0 22px rgba(232, 121, 160, 0.2),
+    0 18px 55px rgba(164, 112, 118, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+body.buy-page .buy-visual-column {
+  position: sticky;
+  top: 96px;
+  min-width: 0;
+}
+
+body.buy-page .buy-product-stage {
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(232, 121, 160, 0.35);
+  border-radius: 22px;
+}
+
+body.buy-page .buy-stage-top,
+body.buy-page .buy-stage-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 8px 10px;
+  color: var(--bp-sage);
+  font:
+    600 10px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.14em;
+}
+
+body.buy-page .buy-stage-bottom {
+  padding: 10px 8px 4px;
+}
+
+body.buy-page .buy-stage-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--bp-pink);
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(232, 121, 160, 0.7);
+}
+
+body.buy-page .buy-image-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 340px;
+  aspect-ratio: 1 / 0.9;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255, 225, 237, 0.3), rgba(245, 233, 220, 0.2)),
+    url("./images/sakura-bonsai.png") center / cover,
+    linear-gradient(145deg, #ffe6ee, #f5e9dc);
+  border: 1px solid rgba(255, 166, 195, 0.9);
+  border-radius: 18px;
+  box-shadow: 0 0 14px rgba(232, 121, 160, 0.3);
+}
+
+body.buy-page .buy-image-wrap .product-art {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+body.buy-page .product-art span {
+  background: linear-gradient(145deg, #ee89ac, #c9507f);
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(201, 80, 127, 0.3);
+}
+
+body.buy-page .product-art i {
+  border-color: rgba(201, 80, 127, 0.3);
+}
+
+body.buy-page .product-art b {
+  border-color: rgba(79, 112, 89, 0.25);
+}
+
+body.buy-page .buy-image-wrap .product-art span {
+  width: clamp(96px, 12vw, 140px);
+  height: clamp(96px, 12vw, 140px);
+  border-radius: 24px;
+  font-size: clamp(38px, 5vw, 56px);
+}
+
+body.buy-page .buy-image-wrap .product-art i {
+  width: 210px;
+  height: 210px;
+}
+
+body.buy-page .buy-image-wrap .product-art b {
+  width: 290px;
+  height: 290px;
+}
+
+body.buy-page .buy-image-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+body.buy-page .buy-visual-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  padding: 14px 16px;
+  color: var(--bp-sage);
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(134, 166, 143, 0.5);
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+body.buy-page .buy-visual-caption p {
+  margin: 0;
+}
+
+body.buy-page .buy-visual-caption strong {
+  color: var(--bp-rose);
+}
+
+body.buy-page .buy-caption-mark {
+  color: var(--bp-pink);
+  font-size: 20px;
+}
+
+/* ── Product information ──────────────────────────────── */
+body.buy-page .buy-info-column {
+  min-width: 0;
+}
+
+body.buy-page .buy-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  color: var(--bp-sage);
+  font:
+    600 11px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body.buy-page .buy-product-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+body.buy-page .buy-condition,
+body.buy-page .buy-stock {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font:
+    600 11px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.05em;
+}
+
+body.buy-page .buy-condition {
+  color: #7a3858;
+  background: var(--bp-pink-soft);
+  border: 1px solid rgba(232, 121, 160, 0.5);
+}
+
+body.buy-page .buy-stock {
+  color: var(--bp-sage);
+  background: var(--bp-sage-soft);
+  border: 1px solid var(--bp-sage-line);
+}
+
+body.buy-page .buy-stock.stock-low {
+  color: #7a4d00;
+  background: #fff1cf;
+  border-color: #e0b04a;
+}
+
+body.buy-page .buy-stock.stock-out {
+  color: #9b1c3a;
+  background: #ffe3e8;
+  border-color: #e68a9b;
+}
+
+body.buy-page #buy-name {
+  margin: 0 0 8px;
+  color: #7d2f50;
+  font:
+    600 clamp(36px, 4.6vw, 58px) / 1.05 "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+body.buy-page .buy-product-subtitle {
+  margin: 0;
+  color: var(--bp-sage);
+  font-size: 14px;
+}
+
+body.buy-page .buy-divider {
+  height: 1px;
+  margin: 22px 0;
+  background: linear-gradient(90deg, var(--bp-pink), transparent);
+}
+
+body.buy-page .buy-description {
+  margin: 0 0 22px;
+  color: #46604f;
+  font-size: 15px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+body.buy-page .buy-price-block {
+  margin-bottom: 24px;
+  padding: 16px 18px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(232, 121, 160, 0.35);
+  border-radius: 16px;
+}
+
+body.buy-page .buy-price-label {
+  color: var(--bp-sage);
+  font:
+    600 10px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.16em;
+}
+
+body.buy-page .buy-price-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+body.buy-page .buy-price {
+  color: var(--bp-rose);
+  font:
+    700 clamp(34px, 4vw, 44px) / 1 "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+
+body.buy-page .buy-price-note,
+body.buy-page .buy-price-footnote {
+  color: var(--bp-sage);
+  font-size: 12px;
+}
+
+body.buy-page .buy-price-footnote {
+  margin: 0;
+}
+
+/* ── Quantity ─────────────────────────────────────────── */
+body.buy-page .buy-quantity-section {
+  margin-bottom: 20px;
+}
+
+body.buy-page .buy-quantity-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  color: var(--bp-sage);
+  font:
+    600 11px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.12em;
+}
+
+body.buy-page .buy-quantity-control {
+  display: inline-flex;
+  align-items: center;
+  background: #fff;
+  border: 1px solid rgba(232, 121, 160, 0.55);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+body.buy-page .buy-quantity-control button {
+  width: 46px;
+  height: 46px;
+  color: var(--bp-rose);
+  background: transparent;
+  border: 0;
+  font-size: 22px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+
+body.buy-page .buy-quantity-control button:hover:not(:disabled) {
+  background: var(--bp-pink-soft);
+}
+
+body.buy-page .buy-quantity-control button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+body.buy-page .buy-quantity-control input {
+  width: 56px;
+  height: 46px;
+  padding: 0;
+  color: var(--bp-ink);
+  text-align: center;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font:
+    700 16px "DM Sans",
+    sans-serif;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+body.buy-page .buy-quantity-control input::-webkit-inner-spin-button,
+body.buy-page .buy-quantity-control input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+
+/* ── Actions: Buy Now (primary) vs Stash It (secondary) ── */
+body.buy-page .buy-actions {
+  display: grid;
+  gap: 12px;
+}
+
+body.buy-page .buy-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font:
+    700 13px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.18s,
+    box-shadow 0.18s,
+    background 0.18s,
+    border-color 0.18s;
+}
+
+body.buy-page .buy-button-primary {
+  min-height: 58px;
+  color: #fff;
+  background: linear-gradient(135deg, #d65b8c, #a63f68);
+  border: 1px solid var(--bp-rose-dark);
+  box-shadow:
+    0 10px 24px rgba(166, 63, 104, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  font-size: 14px;
+}
+
+body.buy-page .buy-button-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e06a9a, #b5457a);
+  box-shadow:
+    0 14px 30px rgba(166, 63, 104, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+body.buy-page .buy-button-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+body.buy-page .buy-button-secondary {
+  color: #3f5d49;
+  background: var(--bp-sage-soft);
+  border: 1.5px solid var(--bp-sage-line);
+}
+
+body.buy-page .buy-button-secondary:hover:not(:disabled) {
+  background: #d6e6cf;
+  border-color: var(--bp-sage);
+  transform: translateY(-2px);
+}
+
+body.buy-page .buy-button:focus-visible,
+body.buy-page .buy-quantity-control button:focus-visible,
+body.buy-page .buy-nav-links a:focus-visible,
+body.buy-page .buy-nav-links button:focus-visible,
+body.buy-page .buy-navigation a:focus-visible {
+  outline: 3px solid var(--bp-sage);
+  outline-offset: 3px;
+}
+
+body.buy-page .buy-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+body.buy-page .buy-out-notice {
+  margin: 12px 0 0;
+  color: #9b1c3a;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+body.buy-page .buy-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin-top: 20px;
+  color: var(--bp-sage);
+  font-size: 12px;
+}
+
+body.buy-page .buy-trust-row div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+body.buy-page .buy-trust-icon {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  color: var(--bp-rose);
+  background: var(--bp-pink-soft);
+  border-radius: 50%;
+}
+
+body.buy-page .buy-bottom-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 28px;
+  padding-top: 18px;
+  color: var(--bp-sage);
+  border-top: 1px solid rgba(232, 121, 160, 0.3);
+  font:
+    600 10px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.16em;
+}
+
+/* ── Footer ───────────────────────────────────────────── */
+body.buy-page .buy-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 22px 28px;
+  color: #6a5a60;
+  border-top: 1px solid rgba(232, 121, 160, 0.3);
+  font:
+    500 11px "DM Sans",
+    sans-serif;
+  letter-spacing: 0.08em;
+}
+
+/* ── Toast ────────────────────────────────────────────── */
+body.buy-page .toast {
+  color: var(--bp-cream);
+  background: var(--bp-ink);
+}
+
+/* ── Stash drawer (logic in app.js, layout in style.css) ─ */
+body.buy-page .drawer-backdrop {
+  background: rgba(39, 30, 26, 0.55);
+}
+
+body.buy-page .stash-drawer {
+  color: #f6eee8;
+  background: #11120f;
+  border-left: 1px solid rgba(230, 169, 191, 0.32);
+}
+
+body.buy-page .stash-drawer h2,
+body.buy-page .stash-drawer h3 {
+  color: #f1b9ce;
+}
+
+body.buy-page .stash-drawer p,
+body.buy-page .stash-drawer label,
+body.buy-page .stash-drawer .drawer-header h2 span,
+body.buy-page .stash-drawer .drawer-subtotal span,
+body.buy-page .stash-drawer .stash-item-info > p {
+  color: #e7dcd8;
+}
+
+body.buy-page .stash-drawer .btn-icon {
+  color: #f6eee8;
+  border-color: rgba(230, 169, 191, 0.35);
+}
+
+body.buy-page .stash-drawer .stash-item {
+  padding: 12px;
+  margin-bottom: 8px;
+  background: #1b1c17;
+  border: 1px solid rgba(230, 169, 191, 0.22);
+  border-radius: 14px;
+}
+
+body.buy-page .stash-drawer .stash-item-image {
+  background: rgba(230, 169, 191, 0.1);
+}
+
+body.buy-page .stash-drawer .quantity-button {
+  color: #f6eee8;
+  border-color: rgba(230, 169, 191, 0.4);
+}
+
+body.buy-page .stash-drawer .quantity-button:hover:not(:disabled) {
+  color: #f1b9ce;
+  border-color: #f1b9ce;
+}
+
+body.buy-page .stash-drawer .stash-item-price,
+body.buy-page .stash-drawer .drawer-subtotal strong {
+  color: #c4d8ad;
+}
+
+body.buy-page .stash-drawer .remove-item,
+body.buy-page .stash-drawer .continue-shopping {
+  color: #f1b9ce;
+}
+
+body.buy-page .stash-drawer .stash-empty-art {
+  color: #f1b9ce;
+  border-color: rgba(230, 169, 191, 0.4);
+}
+
+body.buy-page .stash-drawer .btn-primary {
+  color: #171914;
+  background: #9cb989;
+  border-color: #9cb989;
+}
+
+body.buy-page .stash-drawer .btn-primary:hover {
+  background: #b7cfa5;
+  box-shadow: none;
+}
+
+/* ── Checkout dialog (opened by checkout.js) ──────────── */
+body.buy-page dialog.sell-dialog {
+  box-sizing: border-box;
+  width: min(560px, calc(100% - 28px));
+  max-width: 560px;
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 0;
+  color: #28221d;
+  background: #fffaf3;
+  border: 1px solid #e3d2c5;
+  border-radius: 8px;
+  box-shadow: 0 24px 90px rgba(46, 34, 28, 0.22);
+}
+
+body.buy-page dialog.sell-dialog::backdrop {
+  background: rgba(39, 30, 26, 0.55);
+  backdrop-filter: blur(5px);
+}
+
+body.buy-page dialog.sell-dialog .sell-form {
+  position: relative;
+  display: block;
+  padding: clamp(22px, 5vw, 36px);
+  background:
+    radial-gradient(
+      circle at 95% 3%,
+      rgba(224, 177, 187, 0.22),
+      transparent 150px
+    ),
+    #fffaf3;
+  font-family: "DM Sans", "Segoe UI", sans-serif;
+}
+
+body.buy-page dialog.sell-dialog .sell-form h3 {
+  margin: 0 0 24px;
+  padding-right: 30px;
+  color: #28221d;
+  font:
+    500 clamp(30px, 6vw, 40px) / 1.1 "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.035em;
+}
+
+body.buy-page dialog.sell-dialog .sell-form h3::after {
+  content: "  ✿";
+  color: #b77983;
+  font:
+    23px Georgia,
+    serif;
+}
+
+body.buy-page dialog.sell-dialog .checkout-lines {
+  display: block;
+  margin-bottom: 24px;
+  padding: 16px;
+  background: #f7efe6;
+  border: 1px solid #e7d9cc;
+  border-radius: 5px;
+}
+
+body.buy-page dialog.sell-dialog .checkout-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 9px 0;
+  color: #6a5f55;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+body.buy-page dialog.sell-dialog .checkout-line span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+body.buy-page dialog.sell-dialog .checkout-line strong {
+  flex: 0 0 auto;
+  color: #28221d;
+}
+
+body.buy-page dialog.sell-dialog .checkout-total {
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid #dfcfc2;
+}
+
+body.buy-page dialog.sell-dialog .checkout-total span,
+body.buy-page dialog.sell-dialog .checkout-total strong {
+  color: #28221d;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+body.buy-page dialog.sell-dialog .sell-form label {
+  display: block;
+  margin: 0 0 16px;
+  color: #51473d;
+  font:
+    600 12px "DM Sans",
+    sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.buy-page dialog.sell-dialog .sell-form input,
+body.buy-page dialog.sell-dialog .sell-form textarea {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px;
+  padding: 12px 13px;
+  color: #28221d;
+  background: #fffdf9;
+  border: 1px solid #dfd0c3;
+  border-radius: 4px;
+  outline: none;
+  font:
+    400 14px "DM Sans",
+    "Segoe UI",
+    sans-serif;
+}
+
+body.buy-page dialog.sell-dialog .sell-form input {
+  min-height: 45px;
+}
+
+body.buy-page dialog.sell-dialog .sell-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+body.buy-page dialog.sell-dialog .sell-form input:focus,
+body.buy-page dialog.sell-dialog .sell-form textarea:focus {
+  border-color: #b77983;
+  box-shadow: 0 0 0 3px rgba(183, 121, 131, 0.12);
+}
+
+body.buy-page dialog.sell-dialog .sell-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+body.buy-page dialog.sell-dialog .sell-msg {
+  color: #6a5f55;
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+body.buy-page dialog.sell-dialog .sell-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #e7d9cc;
+}
+
+body.buy-page dialog.sell-dialog .sell-actions button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  font:
+    700 12px "DM Sans",
+    "Segoe UI",
+    sans-serif;
+  cursor: pointer;
+}
+
+body.buy-page dialog.sell-dialog .sell-actions .sell-cancel {
+  color: #51473d;
+  background: transparent;
+  border: 1px solid #dfd0c3;
+}
+
+body.buy-page dialog.sell-dialog .sell-actions .button-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #d65b8c, #a63f68);
+  border: 1px solid var(--bp-rose-dark);
+  box-shadow: 0 6px 16px rgba(166, 63, 104, 0.28);
+}
+
+body.buy-page
+  dialog.sell-dialog
+  .sell-actions
+  .button-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e06a9a, #b5457a);
+}
+
+body.buy-page dialog.sell-dialog .sell-actions button:focus-visible {
+  outline: 2px solid #b77983;
+  outline-offset: 3px;
+}
+
+body.buy-page dialog.sell-dialog .sell-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* ── Responsive ───────────────────────────────────────── */
+@media (max-width: 900px) {
+  body.buy-page .buy-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.buy-page .buy-visual-column {
+    position: relative;
+    top: auto;
+  }
+
+  body.buy-page .buy-image-wrap {
+    min-height: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  body.buy-page .buy-nav {
+    padding: 10px 16px;
+  }
+
+  body.buy-page .buy-brand-text small {
+    display: none;
+  }
+
+  body.buy-page .buy-nav-links a {
+    display: none;
+  }
+
+  body.buy-page .buy-main {
+    padding: 4px 16px 60px;
+  }
+
+  body.buy-page .buy-navigation {
+    gap: 10px;
+  }
+
+  body.buy-page .buy-navigation a {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 14px;
+    font-size: 0.95rem;
+  }
+
+  body.buy-page .buy-layout {
+    border-radius: 20px;
+  }
+
+  body.buy-page .buy-image-wrap .product-art i {
+    width: 160px;
+    height: 160px;
+  }
+
+  body.buy-page .buy-image-wrap .product-art b {
+    width: 220px;
+    height: 220px;
+  }
+
+  body.buy-page .buy-quantity-control {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  body.buy-page .buy-footer {
+    padding: 20px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  body.buy-page dialog.sell-dialog .sell-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  body.buy-page dialog.sell-dialog .sell-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  body.buy-page dialog.sell-dialog .sell-actions button {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.buy-page *,
+  body.buy-page *::before,
+  body.buy-page *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Premium product hero + specs ─────────────────────── */
+body.buy-page .buy-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(20px, 4vw, 56px);
+  align-items: end;
+  margin-bottom: 22px;
+  padding: clamp(26px, 5vw, 56px);
+  background:
+    radial-gradient(
+      ellipse at 100% 0%,
+      rgba(232, 121, 160, 0.28),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 248, 240, 0.95),
+      rgba(255, 228, 238, 0.92)
+    );
+  border: 1px solid var(--bp-line);
+  border-radius: 28px;
+  box-shadow:
+    0 0 22px rgba(232, 121, 160, 0.2),
+    0 18px 55px rgba(164, 112, 118, 0.12);
+}
+
+body.buy-page .buy-hero .buy-breadcrumb a {
+  color: var(--bp-rose);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+body.buy-page .buy-hero #buy-name {
+  margin: 4px 0 10px;
+  font-size: clamp(42px, 6.4vw, 84px);
+  line-height: 1;
+}
+
+body.buy-page .buy-hero .buy-product-subtitle {
+  margin-bottom: 18px;
+  font-size: 15px;
+}
+
+body.buy-page .buy-hero .buy-product-meta {
+  margin: 0;
+}
+
+body.buy-page .buy-hero .buy-price-block {
+  min-width: 220px;
+  margin: 0;
+  padding: 20px 24px;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 10px 28px rgba(166, 63, 104, 0.14);
+}
+
+body.buy-page .buy-hero .buy-price {
+  font-size: clamp(44px, 5vw, 64px);
+}
+
+body.buy-page .buy-section-title {
+  margin: 0 0 10px;
+  color: var(--bp-rose);
+  font:
+    600 26px "Cormorant Garamond",
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+}
+
+body.buy-page .buy-specs {
+  display: grid;
+  gap: 0;
+  margin: 0 0 24px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(232, 121, 160, 0.35);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+body.buy-page .buy-specs div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 12px;
+  padding: 11px 16px;
+  font-size: 13px;
+}
+
+body.buy-page .buy-specs div + div {
+  border-top: 1px solid rgba(232, 121, 160, 0.22);
+}
+
+body.buy-page .buy-specs dt {
+  color: var(--bp-sage);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+body.buy-page .buy-specs dd {
+  margin: 0;
+  color: var(--bp-ink);
+  overflow-wrap: anywhere;
+}
+
+body.buy-page .buy-browse-link {
+  display: inline-block;
+  margin: 16px 0 0;
+  color: var(--bp-rose);
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+body.buy-page .buy-browse-link:hover {
+  color: var(--bp-rose-dark);
+}
+
+body.buy-page .buy-browse-link:focus-visible {
+  outline: 3px solid var(--bp-sage);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  body.buy-page .buy-hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  body.buy-page .buy-hero .buy-price-block {
+    min-width: 0;
+  }
+
+  body.buy-page .buy-specs div {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+}
+
+/* RASSAM: Buy page phone layout corrections */
+@media screen and (max-width: 600px) {
+  body.buy-page,
+  body.buy-page .buy-main,
+  body.buy-page .buy-layout,
+  body.buy-page .buy-visual-column,
+  body.buy-page .buy-info-column {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body.buy-page .buy-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: 14px;
+    border-radius: 18px;
+  }
+
+  body.buy-page .buy-visual-column {
+    position: relative;
+    top: auto;
+  }
+
+  body.buy-page .buy-product-stage {
+    min-width: 0;
+    padding: 8px;
+    border-radius: 16px;
+  }
+
+  body.buy-page .buy-image-wrap {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1 / 0.85;
+    overflow: hidden;
+  }
+
+  body.buy-page .buy-image-wrap img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  body.buy-page .buy-image-wrap .product-art {
+    max-width: 100%;
+    max-height: 100%;
+    overflow: hidden;
+  }
+
+  body.buy-page .buy-image-wrap .product-art i {
+    width: min(55vw, 210px);
+    height: min(55vw, 210px);
+  }
+
+  body.buy-page .buy-image-wrap .product-art b {
+    width: min(72vw, 290px);
+    height: min(72vw, 290px);
+  }
+
+  body.buy-page .buy-actions {
+    flex-wrap: wrap;
+  }
+
+  body.buy-page .buy-button {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+/* RASSAM: Keep Buy product images inside their frame */
+#buy-image-wrap {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+#buy-image-wrap img {
+  display: block;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media screen and (max-width: 600px) {
+  .buy-visual-column,
+  .buy-product-stage,
+  .buy-image-wrap {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  .buy-image-wrap {
+    aspect-ratio: 1 / 0.85;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  #buy-image-wrap img {
+    width: 100%;
+    height: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+}
+
+/* INK logo mark on the Buy Components page */
+.buy-brand-mark svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* INK dark product details theme — scoped to this page only. */
+body.buy-page {
+  --bp-ink: #f6eee8;
+  --bp-rose: #f1b9ce;
+  --bp-rose-dark: #d65b8c;
+  --bp-pink: #e6a9bf;
+  --bp-pink-soft: #39252f;
+  --bp-sage: #c4d8ad;
+  --bp-sage-soft: #263124;
+  --bp-sage-line: #82956a;
+  --bp-cream: #f6eee8;
+  --bp-beige: #262720;
+  --bp-line: rgba(230,169,191,.32);
+  color-scheme: dark;
+  background: #11120f !important;
+  color: var(--bp-ink);
+}
+body.buy-page .buy-header { background: #11120f; }
+body.buy-page .buy-layout, body.buy-page .buy-loading, body.buy-page .buy-error,
+body.buy-page .buy-hero { background: #1b1c17; box-shadow: 0 18px 55px rgba(0,0,0,.28); }
+body.buy-page .buy-product-stage, body.buy-page .buy-visual-caption,
+body.buy-page .buy-price-block, body.buy-page .buy-hero .buy-price-block,
+body.buy-page .buy-specs, body.buy-page .buy-quantity-control,
+body.buy-page .buy-nav-links a, body.buy-page .buy-nav-links button {
+  background: #262720; border-color: var(--bp-line); color: var(--bp-ink);
+}
+body.buy-page .buy-image-wrap { background: linear-gradient(145deg,#292820,#171914); border-color: var(--bp-line); }
+body.buy-page #buy-name, body.buy-page .buy-condition { color: var(--bp-rose); }
+body.buy-page .buy-description, body.buy-page .buy-footer { color: #e7dcd8; }
+body.buy-page .buy-button-secondary { color: #cfe3bd; background: transparent; }
+body.buy-page .buy-button-secondary:hover:not(:disabled) { color: #10120e; background: #aab995; }
+body.buy-page .buy-nav-links a:hover, body.buy-page .buy-nav-links button:hover,
+body.buy-page .buy-error-symbol { color: #171914; background: var(--bp-rose); }
+body.buy-page .buy-out-notice { color: #ff9eaf; }
+body.buy-page .toast { color: #f6eee8; background: #262720; }
+body.buy-page dialog.sell-dialog, body.buy-page dialog.sell-dialog .sell-form { background: #1b1c17; color: #f6eee8; border-color: var(--bp-line); }
+body.buy-page dialog.sell-dialog .checkout-lines,
+body.buy-page dialog.sell-dialog .sell-form input,
+body.buy-page dialog.sell-dialog .sell-form textarea { background: #262720; color: #f6eee8; border-color: var(--bp-line); }
+body.buy-page dialog.sell-dialog .sell-form h3,
+body.buy-page dialog.sell-dialog .checkout-line strong,
+body.buy-page dialog.sell-dialog .checkout-total span,
+body.buy-page dialog.sell-dialog .checkout-total strong { color: #f6eee8; }
+body.buy-page dialog.sell-dialog .checkout-line,
+body.buy-page dialog.sell-dialog .sell-form label,
+body.buy-page dialog.sell-dialog .sell-msg,
+body.buy-page dialog.sell-dialog .sell-actions .sell-cancel { color: #c4d8ad; }
+body.buy-page dialog.sell-dialog .sell-actions,
+body.buy-page dialog.sell-dialog .checkout-total { border-color: var(--bp-line); }
+body.buy-page [class*="petal"], body.buy-page [class*="sakura"]:not([class*="stash"]), body.buy-page [class*="blossom"], body.buy-page [data-petal], body.buy-page [data-sakura] { display: none !important; animation: none !important; }

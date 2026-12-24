@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e9dfcc" />
+    <meta
+      name="description"
+      content="INK — student-to-student electronics marketplace."
+    />
+    <title>INK — Good projects deserve good components</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23171713'/%3E%3Cpath d='M7 10h5v20H7zM16 30V10h4l8 11V10h5v20h-4l-8-11v11z' fill='%23f5efe3'/%3E%3Ccircle cx='33' cy='7' r='3' fill='%238ed36a'/%3E%3C/svg%3E"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="design.css" />
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+    <script src="hero3d.js" defer></script>
+
+    <script src="app.js?v=ink-catalogue-fix-20261026" defer></script>
+    <script src="motion.js" defer></script>
+    <script src="checkout.js" defer></script>
+    <script src="order-success.js" defer></script>
+    <script src="chat.js" defer></script>
+  </head>
+  <body id="top">
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="INK-mark" viewBox="0 0 40 40">
+        <rect x="2" y="2" width="36" height="36" rx="11" fill="currentColor" opacity=".09" />
+        <path d="M10 11h5v18h-5zM19 29V11h4l7 10V11h5v18h-4l-7-10v10z" fill="currentColor" />
+        <circle cx="31.5" cy="7.5" r="3" fill="#8ecf69" />
+      </symbol>
+    </svg>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="announcement">
+      <span class="announcement-dot"></span>
+      Cash on Delivery, made simple. We keep you updated after every order.
+      <span class="announcement-right">INK 1.0</span>
+    </div>
+
+    <header class="navbar">
+      <a class="logo" href="index.html" aria-label="INK home">
+        <span class="logo-mark"
+          ><svg viewBox="0 0 32 32" aria-hidden="true">
+            <use href="#INK-mark" /></svg
+        ></span>
+        <span>INK</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#how-it-works">Discover</a>
+        <a href="shop.html">Buy Components</a>
+        <a href="shop.html">Browse parts</a>
+        <a href="#sell">Sell</a>
+        <a href="/admin.html">Admin Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <button
+          class="btn btn-ghost order-updates-button"
+          id="open-order-updates"
+          type="button"
+          aria-haspopup="dialog"
+        >
+          ORDER UPDATES
+        </button>
+        <button
+          class="btn btn-ghost stash-nav-button"
+          id="open-stash"
+          type="button"
+          aria-controls="stash-drawer"
+          aria-expanded="false"
+        >
+          STASH BAG <span class="stash-count" id="stash-count">0</span>
+        </button>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <nav
+      class="mobile-nav"
+      id="mobile-nav"
+      aria-label="Mobile navigation"
+      hidden
+    >
+      <a href="shop.html">Buy Components <span>↗</span></a>
+      <a href="#how-it-works">Discover <span>↗</span></a>
+      <a href="index.html">Home <span>↗</span></a>
+      <a href="shop.html">Browse parts <span>↗</span></a>
+      <a href="#sell">Sell <span>↗</span></a>
+    </nav>
+
+    <main id="main">
+      <!-- INK TECH HERO -->
+      <section
+        class="hero tech-hero section-shell"
+        aria-labelledby="hero-title"
+      >
+        <div class="tech-hero-copy">
+          <p class="tech-kicker">
+            <span class="tech-kicker-dot"></span> INK · THE STUDENT
+            COMPONENT EXCHANGE
+          </p>
+          <h1 id="hero-title">
+            Good ideas<br />deserve a <em>second life.</em>
+          </h1>
+          <a class="btn buy-components-hero" href="shop.html">BUY COMPONENTS <span aria-hidden="true">↗</span></a>
+          <p class="tech-description">
+            Find the parts you need. Pass on the parts you no longer use. A
+            little less waste, a lot more making.
+          </p>
+          <p class="tech-footnote">
+            PRE-LOVED PARTS · STUDENT PRICES · BIG IDEAS
+          </p>
+        </div>
+        <div class="hero-3d" id="hero-3d" aria-hidden="true"></div>
+        <div class="hero-circuit-art" aria-hidden="true">
+          <svg viewBox="0 0 640 560" role="presentation" focusable="false">
+            <defs>
+              <radialGradient id="circuitGlow"><stop offset="0" stop-color="#a6f36a" stop-opacity=".25"/><stop offset="1" stop-color="#a6f36a" stop-opacity="0"/></radialGradient>
+              <linearGradient id="circuitLine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9f78a" stop-opacity=".9"/><stop offset="1" stop-color="#72c95b" stop-opacity=".08"/></linearGradient>
+            </defs>
+            <circle cx="340" cy="270" r="240" fill="url(#circuitGlow)"/>
+            <g class="circuit-traces" fill="none" stroke="url(#circuitLine)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M95 100H230V165H300V215H365V120H480V80H545"/><path d="M70 185H165V240H255V300H355V355H460V290H560"/><path d="M105 410H190V360H250V420H330V470H430V415H540"/><path d="M225 60V115H280V155H320V195"/><path d="M430 205H500V170H575"/><path d="M375 455V390H420V350H500V390H580"/><path d="M135 280H180V325H215"/>
+              <rect x="285" y="245" width="95" height="95" rx="12"/><path d="M305 230V245M325 230V245M345 230V245M365 230V245M305 340V355M325 340V355M345 340V355M365 340V355M270 265H285M270 285H285M270 305H285M270 325H285M380 265H395M380 285H395M380 305H395M380 325H395"/>
+            </g>
+            <g class="circuit-nodes" fill="#b8f78a"><circle cx="95" cy="100" r="4"/><circle cx="545" cy="80" r="4"/><circle cx="70" cy="185" r="4"/><circle cx="560" cy="300" r="4"/><circle cx="105" cy="410" r="4"/><circle cx="540" cy="415" r="4"/><circle cx="225" cy="60" r="4"/><circle cx="575" cy="170" r="4"/><circle cx="580" cy="390" r="4"/><circle cx="135" cy="280" r="4"/></g>
+          </svg>
+        </div>
+      </section>
+
+
+      <!-- RELAY -->
+      <section
+        class="relay section-shell"
+        id="relay"
+        aria-labelledby="relay-title"
+      >
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">03 · The idea</p>
+            <h2 id="relay-title">
+              Someone's spare parts.<br /><em>Someone else's next idea.</em>
+            </h2>
+          </div>
+          <p class="section-note">
+            INK connects the people who finish with the people who are
+            starting.
+          </p>
+        </div>
+        <div class="relay-track-wrap">
+          <div class="relay-track" aria-hidden="true"><span></span></div>
+          <div class="relay-cards">
+            <article class="relay-card">
+              <span class="relay-node" aria-hidden="true"></span>
+              <h3>Your next build starts here.</h3>
+              <p>
+                Find the components your project is missing, at student prices.
+              </p>
+              <a class="relay-action" href="shop.html">Explore components →</a>
+            </article>
+            <article class="relay-card">
+              <span class="relay-node" aria-hidden="true"></span>
+              <h3>Got parts sitting around?</h3>
+              <p>
+                Give unused components a second project by listing them for
+                other students.
+              </p>
+              <a class="relay-action" href="#sell">Sell a component →</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SELL -->
+      <section class="sell-section section-shell" id="sell">
+        <div class="sell-inner">
+          <div class="sell-copy">
+            <p class="eyebrow">04 · SELL ON INK</p>
+            <h2>Turn spare parts<br /><em>into someone’s next build.</em></h2>
+            <p>
+              List your unused electronics in minutes. Add a quick photo, set your price, and help another student build more for less.
+            </p>
+          </div>
+          <div class="sell-action">
+            <button class="btn btn-primary" type="button" id="sell-button">
+              SELL COMPONENTS ↗
+            </button>
+            <small>Quick listing · Real student buyers</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section
+        class="how-it-works section-shell"
+        id="how-it-works"
+        aria-labelledby="how-title"
+      >
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">05 · How it works</p>
+            <h2 id="how-title">Three steps to <em>let's build.</em></h2>
+          </div>
+        </div>
+        <div class="steps" data-reveal>
+          <article class="step-card">
+            <span class="step-num">01</span>
+            <h3>Find your part.</h3>
+            <p>
+              Browse the shelves or search for the one thing your circuit needs.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">02</span>
+            <h3>INK your picks.</h3>
+            <p>
+              Collect what you want in one place and review before moving on.
+            </p>
+          </article>
+          <article class="step-card">
+            <span class="step-num">03</span>
+            <h3>Pay and get updates.</h3>
+            <p>
+              Pay when your order arrives, then use the updates panel to check
+              in. We’ll keep the checkout flow focused on Cash on Delivery.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- STORY -->
+      <section
+        class="story section-shell"
+        id="story"
+        aria-labelledby="story-title"
+      >
+        <div class="story-grid">
+          <div class="story-copy" data-reveal>
+            <p class="eyebrow">06 · Why INK exists</p>
+            <h2 id="story-title">
+              Every drawer has a part <em>nobody needs anymore.</em>
+            </h2>
+            <p>
+              Somewhere in a hostel room there is a sensor from a project that
+              ended last semester. Somewhere else, a first-year is stuck waiting
+              for the exact same part, and buying a new one would eat the whole
+              month's budget.
+            </p>
+            <p>
+              INK connects those two people. Seniors pass on what they've
+              finished with, juniors build what they dreamed of.
+            </p>
+          </div>
+          <aside class="story-stats" data-reveal>
+            <div class="stat-card">
+              <strong>Less waste.</strong>
+              <p>Working parts stay in use instead of drawers.</p>
+            </div>
+            <div class="stat-card">
+              <strong>Lower cost.</strong>
+              <p>Good components at student prices.</p>
+            </div>
+            <div class="stat-card">
+              <strong>Built by students.</strong>
+              <p>Shared between people who know the struggle.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section
+        class="final-cta section-shell"
+        id="final-cta"
+        aria-labelledby="cta-title"
+      >
+        <div class="cta-inner" data-reveal>
+          <p class="eyebrow">Start here</p>
+          <h2 id="cta-title">Your next project is <em>one part away.</em></h2>
+          <p>Find what you need, or pass on what you no longer use.</p>
+          <div class="cta-actions">
+            <a class="btn btn-primary" href="shop.html">Explore components</a>
+            <a class="btn btn-ghost" href="#sell">Sell a component</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer section-shell">
+      <div class="footer-top">
+        <a class="logo" href="index.html" aria-label="INK home">
+          <span class="logo-mark"
+            ><svg viewBox="0 0 32 32" aria-hidden="true">
+              <use href="#INK-mark" /></svg
+          ></span>
+          <span>INK</span>
+        </a>
+        <p>Built for curious minds and unfinished projects.</p>
+        <a class="footer-email" href="mailto:zyaaa589@gmail.com">Contact: zyaaa589@gmail.com</a>
+        <a class="btn-link" href="#">Back to top ↑</a>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> INK</span>
+        <span>Independent project · Not affiliated with the college</span>
+        <span>INK 1.0</span>
+      </div>
+    </footer>
+    <!-- ORDER UPDATES POPUP -->
+    <div id="order-panel-backdrop" class="order-updates-backdrop" hidden></div>
+
+    <section
+      id="order-updates-panel"
+      class="order-updates-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="order-updates-title"
+      hidden
+    >
+      <div class="order-updates-header">
+        <div>
+          <p class="order-updates-eyebrow">INK · ORDER SUPPORT</p>
+          <h2 id="order-updates-title">Stay in the <em>loop.</em></h2>
+          <p>Track your order and talk to our team.</p>
+        </div>
+
+        <button
+          id="close-order-updates"
+          class="btn-icon"
+          type="button"
+          aria-label="Close order updates"
+        >
+          ×
+        </button>
+      </div>
+
+      <form id="order-update-form" class="order-updates-form">
+        <label for="order-update-id">Your order ID</label>
+
+        <div class="order-id-row">
+          <input
+            id="order-update-id"
+            name="orderId"
+            type="text"
+            placeholder="Enter your order ID"
+            maxlength="60"
+            autocomplete="off"
+            required
+          />
+
+          <button
+            class="btn btn-primary"
+            type="submit"
+            id="check-order-updates"
+          >
+            Check
+          </button>
+        </div>
+
+        <p class="order-updates-hint">
+          Find your order ID in your checkout confirmation.
+        </p>
+
+        <div
+          id="order-update-results"
+          class="order-update-results"
+          role="status"
+          aria-live="polite"
+        ></div>
+
+        <div class="order-message-divider"></div>
+
+        <label for="order-update-message">Message INK</label>
+
+        <textarea
+          id="order-update-message"
+          rows="4"
+          maxlength="500"
+          placeholder="Ask us about your order..."
+        ></textarea>
+
+        <div class="order-message-footer">
+          <span>Maximum 500 characters</span>
+
+          <button id="send-order-message" class="btn btn-primary" type="button">
+            Send message →
+          </button>
+        </div>
+
+        <p
+          id="order-message-status"
+          class="order-message-status"
+          role="status"
+          aria-live="polite"
+        ></p>
+      </form>
+    </section>
+    <!-- END ORDER UPDATES POPUP -->
+
+    <!-- INK DRAWER -->
+    <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+    <aside
+      class="stash-drawer"
+      id="stash-drawer"
+      aria-labelledby="drawer-title"
+      aria-hidden="true"
+      inert
+    >
+      <div class="drawer-header">
+        <h2 id="drawer-title">INK <span id="drawer-count"></span></h2>
+        <button
+          class="btn-icon"
+          id="close-stash"
+          type="button"
+          aria-label="Close INK bag"
+        >
+          ×
+        </button>
+      </div>
+      <div class="stash-items" id="stash-items"></div>
+      <div class="stash-empty" id="stash-empty">
+        <div class="stash-empty-art" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><use href="#INK-mark" /></svg>
+        </div>
+        <h3>Your INK bag is empty</h3>
+        <p>Find a component you need and save it here.</p>
+        <a class="btn btn-primary" id="discover-components" href="shop.html">
+          Explore components
+        </a>
+      </div>
+      <div class="drawer-footer" id="drawer-footer" hidden>
+        <div class="drawer-subtotal">
+          <span>Subtotal</span><strong id="stash-subtotal">₹0</strong>
+        </div>
+        <p class="drawer-disclaimer">
+          Your picks are saved here ✨ Ready? Checkout when you’re done.
+        </p>
+        <button
+          class="btn btn-primary drawer-review"
+          id="review-stash"
+          type="button"
+        >
+          Review your INK bag →
+        </button>
+        <button
+          class="btn-link continue-shopping"
+          id="continue-shopping"
+          type="button"
+        >
+          Keep exploring
+        </button>
+      </div>
+    </aside>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <!-- INK component listing dialog -->
+    <dialog class="sell-dialog" id="sell-dialog" aria-labelledby="sell-dialog-title">
+      <form class="sell-form" id="sell-form">
+        <div class="sell-form-head">
+          <div><p class="eyebrow">SELL ON INK</p><h2 id="sell-dialog-title">List a component</h2><p>Share the essentials. Keep it quick.</p></div>
+          <button class="sell-dialog-close" type="button" id="close-sell-dialog" aria-label="Close listing form">×</button>
+        </div>
+        <label>Component name<input name="title" required minlength="3" maxlength="80" placeholder="e.g. ESP32 Dev Board" /></label>
+        <div class="sell-form-grid">
+          <label>Category<select name="category" required><option value="">Choose category</option><option>Microcontrollers &amp; Development Boards</option><option>Sensors &amp; Electronic Components</option><option>Motors, Drivers &amp; Robotics</option><option>Batteries, Power &amp; Project Kits</option><option>Tools, Lab Equipment &amp; Accessories</option></select></label>
+          <label>Condition<select name="condition" required><option value="">Choose condition</option><option>New</option><option>Like New</option><option>Good</option><option>Fair</option></select></label>
+        </div>
+        <div class="sell-form-grid sell-quantity-grid">
+          <label>Quantity<input name="stock" type="number" min="1" max="99" value="1" required /></label>
+          <label>Your price (₹)<input name="price" type="number" min="1" max="1000000" step="1" inputmode="numeric" required placeholder="e.g. 450" /></label>
+        </div>
+        <label>Description<textarea name="description" rows="3" maxlength="500" placeholder="Mention compatibility, included parts, or known issues."></textarea></label>
+        <div class="photo-picker">
+          <div class="photo-picker-copy"><strong>Component photo <em>(optional)</em></strong><span>A clear photo helps buyers recognise the part, but you can skip it.</span></div>
+          <label class="photo-button" for="sell-photo">＋ Take a photo / Choose image</label>
+          <input id="sell-photo" name="photo" type="file" accept="image/*" />
+          <img id="sell-photo-preview" alt="Component photo preview" hidden />
+        </div>
+        <div class="sell-form-grid">
+          <label>Your name<input name="sellerName" required minlength="2" maxlength="80" autocomplete="name" /></label>
+          <label>Mobile number<input name="sellerMobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" autocomplete="tel" /></label>
+        </div>
+        <p class="sell-form-status" id="sell-form-status" role="status" aria-live="polite"></p>
+        <button class="btn btn-primary sell-submit" type="submit">SUBMIT LISTING ↗</button>
+        <small class="sell-form-note">Seller contact details are used to manage the listing and are not shown on public product cards. Our team may review the price and will contact you before changing anything.</small>
+      </form>
+    </dialog>
+
+
+    <script>
+      // INK motion layer: homepage motion effects.
+      (() => {
+        const boot = () => {
+          const staleSection = [...document.querySelectorAll('main section')].find((section) => {
+            const copy = (section.innerText || '').toLowerCase();
+            return copy.includes('05 · find your next part') ||
+              (copy.includes('starts with one part') && copy.includes('browse boards, sensors, motors'));
+          });
+          if (staleSection) staleSection.remove();
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (reduce) return;
+          // CSS supplies a graceful fallback if the GSAP CDN is unavailable.
+          if (!window.gsap) {
+            document.documentElement.classList.add('ink-motion-fallback');
+            return;
+          }
+          if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
+          const hero = document.querySelector('.tech-hero');
+          const copy = hero?.querySelector('.tech-hero-copy');
+          const art = hero?.querySelector('.hero-circuit-art');
+          if (copy) gsap.fromTo(copy, { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.95, ease: 'power3.out', clearProps: 'opacity,visibility,transform' });
+          if (art) {
+            gsap.fromTo(art, { autoAlpha: 0, scale: 0.94, rotate: -3 }, { autoAlpha: 1, scale: 1, rotate: 0, duration: 1.25, delay: 0.12, ease: 'power3.out' });
+            gsap.to(art, { y: '+=10', duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+            const traces = art.querySelector('.circuit-traces');
+            if (traces) gsap.to(traces, { strokeDashoffset: -360, duration: 14, repeat: -1, ease: 'none' });
+          }
+          const revealTargets = gsap.utils.toArray('.relay-card, .sell-inner, .final-cta, .buy-components-card, .step-card, .section-head');
+          const greenButtons = gsap.utils.toArray('.buy-components-hero, .buy-components-secondary, .sell-action .btn');
+          if (greenButtons.length) gsap.fromTo(greenButtons, { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .65, stagger: .1, delay: .35, ease: 'power2.out', clearProps: 'all' });
+          gsap.utils.toArray('.ink-orbit').forEach((orbit, i) => gsap.to(orbit, { rotation: i % 2 ? -360 : 360, duration: 44 + i * 12, repeat: -1, ease: 'none', transformOrigin: '50% 50%' }));
+          if (window.ScrollTrigger) {
+            revealTargets.forEach((el) => gsap.fromTo(el, { y: 24, autoAlpha: 0 }, {
+              y: 0, autoAlpha: 1, duration: 0.75, ease: 'power2.out',
+              scrollTrigger: { trigger: el, start: 'top 88%', once: true },
+              clearProps: 'transform,opacity,visibility'
+            }));
+          } else {
+            gsap.fromTo(revealTargets, { y: 20, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12, clearProps: 'all' });
+          }
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, { once: true });
+        else boot();
+      })();
+    </script>
+
+  </body>
+</html>

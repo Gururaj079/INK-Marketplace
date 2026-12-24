@@ -1,0 +1,1535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8eee9" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>INK — Admin Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      :root {
+        --sakura-bg: #f8eee9;
+        --sakura-paper: #fffdf9;
+        --sakura-pink: #c95778;
+        --sakura-pink-dark: #a83d60;
+        --sakura-pink-soft: #f5dce3;
+        --sakura-ink: #432d35;
+        --sakura-muted: #87767b;
+        --sakura-green: #627f70;
+        --sakura-border: #eadbd7;
+        --sakura-shadow: 0 18px 50px rgba(105, 61, 72, 0.08);
+      }
+
+      body.admin-page {
+        margin: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(
+            ellipse at 8% 10%,
+            rgba(242, 190, 199, 0.28),
+            transparent 35%
+          ),
+          radial-gradient(
+            ellipse at 95% 40%,
+            rgba(199, 216, 200, 0.22),
+            transparent 32%
+          ),
+          var(--sakura-bg);
+        color: var(--sakura-ink);
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .admin-page * {
+        box-sizing: border-box;
+      }
+      .admin-page button,
+      .admin-page input,
+      .admin-page textarea,
+      .admin-page select {
+        font: inherit;
+      }
+      .admin-page button {
+        cursor: pointer;
+      }
+      .admin-page button:focus-visible,
+      .admin-page input:focus-visible,
+      .admin-page textarea:focus-visible,
+      .admin-page select:focus-visible {
+        outline: 3px solid rgba(201, 87, 120, 0.35);
+        outline-offset: 3px;
+      }
+
+      .admin-shell {
+        width: min(1120px, calc(100% - 36px));
+        margin: 0 auto;
+      }
+
+      .admin-nav {
+        background: rgba(255, 253, 249, 0.94);
+        border-bottom: 1px solid var(--sakura-border);
+      }
+
+      .admin-nav-inner {
+        min-height: 76px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .admin-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .admin-brand-mark {
+        width: 43px;
+        height: 43px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--sakura-pink);
+        color: white;
+        font-family: "Playfair Display", serif;
+        font-size: 25px;
+        box-shadow: 0 5px 15px rgba(201, 87, 120, 0.22);
+      }
+      .admin-brand-name {
+        letter-spacing: 0.18em;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .admin-brand-sub {
+        display: block;
+        margin-top: 4px;
+        color: var(--sakura-muted);
+        font-size: 9px;
+        letter-spacing: 0.15em;
+      }
+
+      .admin-nav-label {
+        color: var(--sakura-green);
+        font-size: 11px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+
+      .admin-banner {
+        position: relative;
+        overflow: hidden;
+        margin: 24px 0 0;
+        padding: 34px clamp(22px, 5vw, 56px);
+        border: 1px solid rgba(201, 87, 120, 0.16);
+        border-radius: 25px;
+        background:
+          radial-gradient(
+            ellipse at 78% 120%,
+            rgba(255, 255, 255, 0.75),
+            transparent 48%
+          ),
+          linear-gradient(115deg, #f1c9c6, #f7e0d8 55%, #e9d8d1);
+      }
+
+      .admin-banner::after {
+        content: "❀";
+        position: absolute;
+        right: 6%;
+        top: -44px;
+        color: rgba(255, 255, 255, 0.55);
+        font-size: 190px;
+        line-height: 1;
+        transform: rotate(-18deg);
+        pointer-events: none;
+      }
+
+      .admin-eyebrow {
+        margin: 0 0 12px;
+        color: #80525d;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .admin-banner h1 {
+        position: relative;
+        z-index: 1;
+        margin: 0;
+        color: #693849;
+        font:
+          500 clamp(34px, 5vw, 55px)/1.08 "Playfair Display",
+          serif;
+        letter-spacing: -0.035em;
+      }
+
+      .admin-banner p:last-child {
+        position: relative;
+        z-index: 1;
+        max-width: 490px;
+        margin: 14px 0 0;
+        color: #795b61;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .admin-main {
+        padding: 24px 0 55px;
+      }
+      .admin-login,
+      .admin-panel {
+        background: var(--sakura-paper);
+        border: 1px solid var(--sakura-border);
+        border-radius: 22px;
+        box-shadow: var(--sakura-shadow);
+      }
+
+      .admin-login {
+        max-width: 530px;
+        margin: 0 auto;
+        padding: clamp(22px, 4vw, 36px);
+      }
+      .admin-login h2,
+      .admin-section-title {
+        margin: 0;
+        font:
+          500 26px/1.25 "Playfair Display",
+          serif;
+        color: var(--sakura-ink);
+      }
+
+      .admin-description {
+        color: var(--sakura-muted);
+        font-size: 13px;
+        line-height: 1.7;
+        margin: 9px 0 22px;
+      }
+
+      .admin-field-label {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--sakura-ink);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .admin-input-wrap {
+        display: flex;
+        gap: 8px;
+      }
+      .admin-input,
+      .admin-reply-text,
+      .admin-select {
+        width: 100%;
+        min-width: 0;
+        padding: 13px 14px;
+        border: 1px solid var(--sakura-border);
+        border-radius: 12px;
+        background: #fffdfa;
+        color: var(--sakura-ink);
+      }
+
+      .admin-input::placeholder,
+      .admin-reply-text::placeholder {
+        color: #a49397;
+      }
+      .admin-input:focus,
+      .admin-reply-text:focus,
+      .admin-select:focus {
+        border-color: var(--sakura-pink);
+      }
+
+      .admin-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 43px;
+        padding: 11px 17px;
+        border: 1px solid transparent;
+        border-radius: 999px;
+        background: var(--sakura-pink);
+        color: white;
+        font-size: 12px;
+        font-weight: 700;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .admin-button:hover {
+        background: var(--sakura-pink-dark);
+        transform: translateY(-1px);
+      }
+      .admin-button:disabled {
+        opacity: 0.6;
+        cursor: wait;
+        transform: none;
+      }
+      .admin-button-secondary {
+        color: var(--sakura-pink-dark);
+        background: #fff8f8;
+        border-color: #eacbd5;
+      }
+      .admin-button-secondary:hover {
+        background: var(--sakura-pink-soft);
+      }
+
+      .admin-status {
+        min-height: 20px;
+        margin: 14px 0 0;
+        font-size: 12px;
+        color: var(--sakura-green);
+        line-height: 1.6;
+      }
+      .admin-status[data-kind="error"] {
+        color: #b52f4c;
+      }
+      .admin-status[data-kind="info"] {
+        color: var(--sakura-muted);
+      }
+
+      .admin-dashboard[hidden],
+      .admin-login[hidden] {
+        display: none !important;
+      }
+
+      .admin-summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 22px;
+      }
+
+      .admin-stat {
+        padding: 20px;
+        border-radius: 18px;
+        background: rgba(255, 253, 249, 0.8);
+        border: 1px solid var(--sakura-border);
+      }
+      .admin-stat-label {
+        color: var(--sakura-muted);
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+      .admin-stat-value {
+        display: block;
+        margin-top: 10px;
+        font:
+          500 30px "Playfair Display",
+          serif;
+        color: var(--sakura-pink-dark);
+      }
+
+      .admin-panel {
+        padding: clamp(18px, 3vw, 28px);
+      }
+      .admin-panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+      }
+      .admin-panel-head p {
+        margin: 6px 0 0;
+        color: var(--sakura-muted);
+        font-size: 12px;
+      }
+      .admin-actions {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+
+      .admin-order-list {
+        display: grid;
+        gap: 16px;
+      }
+      .order-card {
+        min-width: 0;
+        padding: 20px;
+        border: 1px solid var(--sakura-border);
+        border-radius: 17px;
+        background: #fffdfa;
+      }
+
+      .order-card-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #f0e5e1;
+      }
+
+      .order-customer {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+      }
+      .order-id {
+        display: inline-block;
+        margin-top: 7px;
+        color: var(--sakura-muted);
+        font:
+          11px "JetBrains Mono",
+          monospace;
+        overflow-wrap: anywhere;
+      }
+
+      .order-badges {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      .order-badge {
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: #f6e4e9;
+        color: #8b4058;
+        font-size: 10px;
+        font-weight: 700;
+        text-transform: capitalize;
+      }
+      .order-badge.delivery {
+        background: #e6eee6;
+        color: #4e6d5c;
+      }
+
+      .order-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        padding: 17px 0;
+      }
+      .order-detail-label {
+        display: block;
+        color: var(--sakura-muted);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: 6px;
+      }
+      .order-detail-value {
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+      }
+      .order-items {
+        padding: 13px 14px;
+        border-radius: 12px;
+        background: #f8f2ed;
+        font-size: 12px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+      }
+
+      .order-messages {
+        display: grid;
+        gap: 9px;
+        margin-top: 15px;
+      }
+      .order-msg {
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #f8f0ed;
+        font-size: 12px;
+        line-height: 1.7;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      .order-msg.admin {
+        background: #f5e2e8;
+      }
+      .order-msg small {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--sakura-muted);
+        font-size: 10px;
+        text-transform: capitalize;
+      }
+
+      .order-reply {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(145px, 0.55fr) auto;
+        gap: 9px;
+        align-items: start;
+        margin-top: 16px;
+      }
+      .admin-reply-text {
+        resize: vertical;
+        min-height: 46px;
+        font-size: 12px;
+      }
+      .admin-select {
+        font-size: 12px;
+        min-height: 46px;
+      }
+
+      .admin-empty {
+        padding: 34px 18px;
+        border: 1px dashed #e2c9cf;
+        border-radius: 15px;
+        text-align: center;
+        color: var(--sakura-muted);
+        font-size: 13px;
+        line-height: 1.8;
+      }
+      .admin-footer {
+        padding: 20px 0 30px;
+        text-align: center;
+        color: var(--sakura-muted);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+      }
+      .admin-footer span {
+        color: var(--sakura-pink);
+      }
+
+      @media (max-width: 650px) {
+        .admin-shell {
+          width: min(100% - 22px, 1120px);
+        }
+        .admin-nav-inner {
+          min-height: 65px;
+        }
+        .admin-nav-label {
+          font-size: 9px;
+          text-align: right;
+        }
+        .admin-banner {
+          margin-top: 14px;
+          padding: 27px 22px;
+          border-radius: 19px;
+        }
+        .admin-banner::after {
+          right: -20px;
+          top: -10px;
+          font-size: 120px;
+        }
+        .admin-main {
+          padding-top: 16px;
+        }
+        .admin-summary {
+          gap: 8px;
+        }
+        .admin-stat {
+          padding: 13px 11px;
+        }
+        .admin-stat-label {
+          font-size: 9px;
+          letter-spacing: 0.04em;
+        }
+        .admin-stat-value {
+          font-size: 24px;
+        }
+        .admin-input-wrap {
+          flex-direction: column;
+        }
+        .admin-input-wrap .admin-button {
+          width: 100%;
+        }
+        .order-details {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .order-reply {
+          grid-template-columns: 1fr;
+        }
+        .order-reply .admin-button {
+          width: 100%;
+        }
+        .order-card {
+          padding: 15px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .admin-page *,
+        .admin-page *::before,
+        .admin-page *::after {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+
+      .admin-section-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 8px;
+        margin: 0 0 20px;
+        border: 1px solid var(--sakura-border);
+        border-radius: 16px;
+        background: var(--sakura-paper);
+      }
+      .admin-section-nav button {
+        padding: 10px 14px;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--sakura-muted);
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .admin-section-nav button[aria-selected="true"] {
+        background: #29232b;
+        color: white;
+      }
+      .admin-view[hidden],
+      .admin-panel[hidden] {
+        display: none !important;
+      }
+      .admin-studio-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 20px;
+      }
+      .admin-studio-card {
+        min-width: 0;
+        padding: 24px;
+        border: 1px solid var(--sakura-border);
+        border-radius: 20px;
+        background: var(--sakura-paper);
+      }
+      .admin-studio-card h2 {
+        margin-top: 0;
+        font-size: 20px;
+      }
+      .admin-studio-card p,
+      .admin-data-item small {
+        color: var(--sakura-muted);
+        line-height: 1.65;
+      }
+      .admin-data-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .admin-data-item {
+        padding: 14px;
+        border: 1px solid var(--sakura-border);
+        border-radius: 12px;
+        overflow-wrap: anywhere;
+      }
+      .admin-data-item strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+      .admin-studio-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .admin-studio-actions button {
+        padding: 9px 12px;
+        border: 1px solid var(--sakura-border);
+        border-radius: 10px;
+        background: transparent;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      @media (max-width: 650px) {
+        .admin-studio-grid {
+          grid-template-columns: 1fr;
+        }
+        .admin-section-nav button {
+          flex: 1 1 auto;
+        }
+      }
+</style>
+  </head>
+
+  <body class="admin-page">
+    <header class="admin-nav">
+      <div class="admin-shell admin-nav-inner">
+        <div class="admin-brand">
+          <div class="admin-brand-mark" aria-hidden="true">R</div>
+          <div>
+            <div class="admin-brand-name">INK</div>
+            <span class="admin-brand-sub">THE STUDENT MARKETPLACE</span>
+          </div>
+        </div>
+        <span class="admin-nav-label"
+          >Private admin studio · <span aria-hidden="true">✿</span></span
+        >
+      </div>
+    </header>
+
+    <div class="admin-shell">
+      <section class="admin-banner">
+        <p class="admin-eyebrow">INK · MANAGEMENT</p>
+        <h1>Orders, with care.</h1>
+        <p>
+          Your marketplace operations in one place. Manage orders, keep
+          customers updated, and follow each delivery.
+        </p>
+      </section>
+
+      <main class="admin-main">
+        <section class="admin-login" id="login-panel">
+          <p class="admin-eyebrow">RESTRICTED ACCESS</p>
+          <h2>Welcome back.</h2>
+          <p class="admin-description">
+            Enter your administrator token to access the order inbox. Your token
+            is checked by the backend.
+          </p>
+
+          <form id="login-form">
+            <label class="admin-field-label" for="token"
+              >Administrator token</label
+            >
+            <div class="admin-input-wrap">
+              <input
+                class="admin-input"
+                id="token"
+                type="password"
+                placeholder="Enter your admin token"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                class="admin-button admin-button-secondary"
+                id="toggle-token"
+                type="button"
+                aria-label="Show administrator token"
+              >
+                Show
+              </button>
+            </div>
+            <button
+              class="admin-button"
+              id="login-button"
+              type="submit"
+              style="width: 100%; margin-top: 13px"
+            >
+              Unlock admin inbox <span aria-hidden="true">→</span>
+            </button>
+          </form>
+          <p
+            class="admin-status"
+            id="login-status"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </section>
+
+        <section class="admin-dashboard" id="dashboard" hidden>
+          <div class="admin-summary">
+            <div class="admin-stat">
+              <span class="admin-stat-label">Total orders loaded</span>
+              <strong class="admin-stat-value" id="stat-total">—</strong>
+            </div>
+            <div class="admin-stat">
+              <span class="admin-stat-label">Awaiting payment</span>
+              <strong class="admin-stat-value" id="stat-pending">—</strong>
+            </div>
+            <div class="admin-stat">
+              <span class="admin-stat-label">Delivered</span>
+              <strong class="admin-stat-value" id="stat-delivered">—</strong>
+            </div>
+          </div>
+
+                    <nav class="admin-section-nav" id="admin-section-nav" aria-label="Admin sections">
+            <button type="button" data-admin-tab="overview" aria-selected="true">Overview</button>
+            <button type="button" data-admin-tab="sellers" aria-selected="false">Sellers</button>
+            <button type="button" data-admin-tab="buyers" aria-selected="false">Buyers</button>
+            <button type="button" data-admin-tab="orders" aria-selected="false">Orders</button>
+            <button type="button" data-admin-tab="messages" aria-selected="false">Messages</button>
+            <button type="button" data-admin-tab="feedback" aria-selected="false">Feedback</button>
+            <button type="button" data-admin-tab="about" aria-selected="false">About</button>
+          </nav>
+
+          <section class="admin-view" data-admin-view="overview" id="view-overview">
+            <div class="admin-studio-grid">
+              <article class="admin-studio-card">
+                <h2>Marketplace overview.</h2>
+                <p>Your INK marketplace at a glance.</p>
+                <div class="admin-data-list" id="studio-stats">
+                  <div class="admin-data-item">Loading marketplace data after sign-in…</div>
+                </div>
+              </article>
+              <article class="admin-studio-card">
+                <h2>Quick actions.</h2>
+                <p>Jump straight to the area you need.</p>
+                <div class="admin-studio-actions">
+                  <button type="button" data-admin-go="sellers">Sellers</button>
+                  <button type="button" data-admin-go="buyers">Buyers</button>
+                  <button type="button" data-admin-go="orders">Orders</button>
+                  <button type="button" data-admin-go="messages">Messages</button>
+                  <button type="button" data-admin-go="feedback">Feedback</button>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="admin-view" data-admin-view="sellers" id="view-sellers" hidden>
+            <article class="admin-studio-card">
+              <h2>Sellers.</h2>
+              <p>Seller and listing information for administration only.</p>
+              <div id="seller-editor" class="admin-data-item" hidden></div><div class="admin-data-list" id="studio-sellers">
+                <div class="admin-data-item">Sign in to load seller records.</div>
+              </div>
+            </article>
+          </section>
+
+          <section class="admin-view" data-admin-view="buyers" id="view-buyers" hidden>
+            <article class="admin-studio-card">
+              <h2>Buyers.</h2>
+              <p>Buyer information returned by the authenticated admin API.</p>
+              <div class="admin-data-list" id="studio-buyers">
+                <div class="admin-data-item">Sign in to load buyer records.</div>
+              </div>
+            </article>
+          </section>
+
+          <section class="admin-view" data-admin-view="messages" id="view-messages" hidden>
+            <article class="admin-studio-card">
+              <h2>Customer messages.</h2>
+              <p>Messages associated with marketplace orders.</p>
+              <p id="studio-message-status" role="status" aria-live="polite"></p>
+              <div class="admin-data-list" id="studio-messages">
+                <div class="admin-data-item">Sign in to load messages.</div>
+              </div>
+            </article>
+          </section>
+
+          <section class="admin-view" data-admin-view="feedback" id="view-feedback" hidden>
+            <article class="admin-studio-card">
+              <h2>Buyer and seller feedback.</h2>
+              <p>Read ratings, suggestions and comments submitted through the marketplace.</p>
+              <div class="admin-studio-actions" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0">
+                <label for="feedback-role">Show:</label>
+                <select id="feedback-role" class="admin-select" style="width:auto;min-width:130px">
+                  <option value="all">All feedback</option>
+                  <option value="buyer">Buyers</option>
+                  <option value="seller">Sellers</option>
+                </select>
+                <button type="button" id="refresh-feedback">Refresh feedback</button>
+              </div>
+              <p class="admin-status" id="feedback-status" role="status" aria-live="polite"></p>
+              <div class="admin-data-list" id="feedback-list"></div>
+              <div class="admin-studio-actions" style="margin-top:16px;align-items:center">
+                <button type="button" id="feedback-previous" disabled>Previous</button>
+                <span id="feedback-page">Page 1</span>
+                <button type="button" id="feedback-next" disabled>Next</button>
+              </div>
+            </article>
+          </section>
+
+          <section class="admin-view" data-admin-view="about" id="view-about" hidden>
+            <article class="admin-studio-card">
+              <h2>About INK.</h2>
+              <p>INK is an independent student-focused electronics marketplace that helps students find affordable components for projects and learning.</p>
+              <div class="admin-data-item">
+                <strong>Our principle</strong>
+                <small>Help usable electronics and components find their next project.</small>
+              </div>
+              <div class="admin-data-item">
+                <strong>Independent project</strong>
+                <small>INK is an independent project and is not affiliated with the college.</small>
+              </div>
+            </article>
+          </section>
+<section class="admin-panel" id="view-orders" data-admin-view="orders" hidden>
+            <div class="admin-panel-head">
+              <div>
+                <h2 class="admin-section-title">Orders inbox.</h2>
+                <p id="last-loaded">Your latest customer orders appear here.</p>
+              </div>
+              <div class="admin-actions">
+                <button
+                  class="admin-button admin-button-secondary"
+                  id="refresh"
+                  type="button"
+                >
+                  ↻ Refresh
+                </button>
+                <button
+                  class="admin-button admin-button-secondary"
+                  id="logout"
+                  type="button"
+                >
+                  Lock inbox
+                </button>
+              </div>
+            </div>
+
+            <p
+              class="admin-status"
+              id="dashboard-status"
+              role="status"
+              aria-live="polite"
+            ></p>
+            <div class="admin-order-list" id="orders">
+              <div class="admin-empty">
+                Your orders will appear here after loading.
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="admin-footer">
+        INK · Independent project · Not affiliated with the college
+      </footer>
+    </div>
+
+    <script>
+      (() => {
+        "use strict";
+
+        const $ = (selector) => document.querySelector(selector);
+        const tokenInput = $("#token");
+        const loginPanel = $("#login-panel");
+        const dashboard = $("#dashboard");
+        const loginStatus = $("#login-status");
+        const dashboardStatus = $("#dashboard-status");
+        const ordersContainer = $("#orders");
+        const loginButton = $("#login-button");
+
+        let adminToken = "";
+        let refreshTimer = null;
+        let requestInProgress = false;
+
+        const esc = (value) =>
+          String(value ?? "").replace(
+            /[&<>"']/g,
+            (char) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[char],
+          );
+
+        const setStatus = (element, message, kind = "info") => {
+          element.textContent = message;
+          element.dataset.kind = kind;
+        };
+
+        async function api(path, options = {}) {
+          const headers = new Headers(options.headers || {});
+          headers.set("Content-Type", "application/json");
+          headers.set("X-Admin-Token", adminToken);
+
+         const response = await fetch(path, {
+            ...options,
+            headers,
+            cache: "no-store",
+          });
+
+          const data = await response.json().catch(() => ({}));
+
+          if (!response.ok || !data.success) {
+            if (response.status === 401 || response.status === 403) {
+              lockInbox("Access denied. Check your admin token.");
+            }
+            throw new Error(
+              data.message || `Request failed (${response.status}).`,
+            );
+          }
+
+          return data;
+        }
+
+        function formatDate(value) {
+          if (!value) return "Date unavailable";
+          const date = new Date(value);
+          return Number.isNaN(date.getTime())
+            ? "Date unavailable"
+            : date.toLocaleString();
+        }
+
+        function renderOrders(orders) {
+          const safeOrders = Array.isArray(orders) ? orders : [];
+
+          $("#stat-total").textContent = safeOrders.length;
+          $("#stat-pending").textContent = safeOrders.filter((order) =>
+            String(order.status || "")
+              .toLowerCase()
+              .includes("awaiting"),
+          ).length;
+          $("#stat-delivered").textContent = safeOrders.filter(
+            (order) =>
+              String(order.delivery || "").toLowerCase() === "delivered",
+          ).length;
+
+          if (!safeOrders.length) {
+            ordersContainer.innerHTML =
+              '<div class="admin-empty">No orders to show yet.<br>New orders will appear here when the backend returns them.</div>';
+            return;
+          }
+
+          ordersContainer.innerHTML = safeOrders
+            .map((order) => {
+              const items = Array.isArray(order.items) ? order.items : [];
+              const messages = Array.isArray(order.messages)
+                ? order.messages
+                : [];
+              const delivery = order.delivery || "not set";
+              const orderId = esc(order.id);
+
+              const itemText = items.length
+                ? items
+                    .map((item) => `${esc(item.id)} × ${esc(item.qty)}`)
+                    .join(" · ")
+                : "No item details supplied";
+
+              const messageHTML = messages.length
+                ? messages
+                    .map(
+                      (message) => `
+                <div class="order-msg ${String(message.from).toLowerCase() === "admin" ? "admin" : ""}">
+                  <small>${esc(message.from || "message")} · ${esc(formatDate(message.createdAt))}</small>
+                  ${esc(message.text)}
+                </div>
+              `,
+                    )
+                    .join("")
+                : '<div class="admin-empty">No messages for this order yet.</div>';
+
+              const amount = Number(order.amountRupees);
+              const amountText = Number.isFinite(amount)
+                ? `₹${amount.toLocaleString("en-IN")}`
+                : "Not provided";
+
+              return `
+            <article class="order-card" data-id="${orderId}">
+              <div class="order-card-head">
+                <div>
+                  <h3 class="order-customer">${esc(order.name || "Customer")}</h3>
+                  <span class="order-id">${orderId}</span>
+                </div>
+                <div class="order-badges">
+                  <span class="order-badge">${esc(order.status || "status unknown")}</span>
+                  <span class="order-badge delivery">${esc(delivery)}</span>
+                </div>
+              </div>
+
+              <div class="order-details">
+                <div>
+                  <span class="order-detail-label">Contact</span>
+                  <div class="order-detail-value">${esc(order.phone || "Not provided")}</div>
+                </div>
+                <div>
+                  <span class="order-detail-label">PIN code</span>
+                  <div class="order-detail-value">${esc(order.pincode || "Not provided")}</div>
+                </div>
+                <div>
+                  <span class="order-detail-label">Delivery address</span>
+                  <div class="order-detail-value">${esc(order.address || "Not provided")}</div>
+                </div>
+                <div>
+                  <span class="order-detail-label">Order total</span>
+                  <div class="order-detail-value">${esc(amountText)}</div>
+                </div>
+              </div>
+
+              <div class="order-items"><strong>Items:</strong> ${itemText}</div>
+              <div class="order-messages">${messageHTML}</div>
+<form class="order-reply">
+  <select class="admin-select" name="delivery" aria-label="Update delivery status" required>
+    <option value="" selected disabled>Choose delivery status</option>
+    <option value="packed">Packed</option>
+    <option value="shipped">Shipped</option>
+    <option value="delivered">Delivered</option>
+  </select>
+  <button class="admin-button" type="submit">Save status</button>
+</form>
+            </article>
+          `;
+            })
+            .join("");
+        }
+
+        async function loadOrders() {
+          if (!adminToken || requestInProgress) return;
+
+          requestInProgress = true;
+          $("#refresh").disabled = true;
+          setStatus(dashboardStatus, "Loading orders…");
+
+          try {
+            const data = await api("/api/admin/inbox");
+            renderOrders(data.orders);
+            $("#last-loaded").textContent =
+              `Last refreshed ${new Date().toLocaleTimeString()}`;
+            setStatus(
+              dashboardStatus,
+              "Orders loaded successfully.",
+              "success",
+            );
+          } catch (error) {
+            setStatus(
+              dashboardStatus,
+              error.message || "Unable to load orders.",
+              "error",
+            );
+          } finally {
+            requestInProgress = false;
+            $("#refresh").disabled = false;
+          }
+        }
+
+        function startAutoRefresh() {
+          stopAutoRefresh();
+          refreshTimer = setInterval(() => {
+            const active = document.activeElement;
+            const isEditing =
+              active &&
+              (active.matches("textarea") ||
+                active.matches("input") ||
+                active.matches("select"));
+            if (
+              !document.hidden &&
+              !isEditing &&
+              !requestInProgress &&
+              adminToken
+            ) {
+              loadOrders();
+            }
+          }, 20000);
+        }
+
+        function stopAutoRefresh() {
+          if (refreshTimer) clearInterval(refreshTimer);
+          refreshTimer = null;
+        }
+
+        function lockInbox(message = "Admin inbox locked.") {
+          stopAutoRefresh();
+          adminToken = "";
+          clearFeedback();
+          tokenInput.value = "";
+          loginPanel.hidden = false;
+          dashboard.hidden = true;
+          setStatus(loginStatus, message, "info");
+        }
+
+        $("#toggle-token").addEventListener("click", () => {
+          const show = tokenInput.type === "password";
+          tokenInput.type = show ? "text" : "password";
+          $("#toggle-token").textContent = show ? "Hide" : "Show";
+          $("#toggle-token").setAttribute(
+            "aria-label",
+            show ? "Hide administrator token" : "Show administrator token",
+          );
+        });
+
+        $("#login-form").addEventListener("submit", async (event) => {
+          event.preventDefault();
+          const value = tokenInput.value.trim();
+          if (!value) {
+            setStatus(loginStatus, "Enter your administrator token.", "error");
+            return;
+          }
+
+          adminToken = value;
+          loginButton.disabled = true;
+          loginButton.textContent = "Checking access…";
+
+          try {
+            const data = await api("/api/admin/inbox");
+            loginPanel.hidden = true;
+            dashboard.hidden = false;
+            renderOrders(data.orders);
+            $("#last-loaded").textContent =
+              `Last refreshed ${new Date().toLocaleTimeString()}`;
+            setStatus(dashboardStatus, "Admin access verified.", "success");
+            startAutoRefresh();
+            if (!$("#view-feedback").hidden) loadFeedback(1);
+          } catch (error) {
+            adminToken = "";
+            setStatus(
+              loginStatus,
+              error.message || "Unable to verify admin access.",
+              "error",
+            );
+          } finally {
+            loginButton.disabled = false;
+            loginButton.innerHTML =
+              'Unlock admin inbox <span aria-hidden="true">→</span>';
+          }
+        });
+
+        $("#refresh").addEventListener("click", loadOrders);
+
+        $("#logout").addEventListener("click", () => lockInbox());
+
+       ordersContainer.addEventListener("submit", async (event) => {
+const form = event.target;
+
+if (
+!(form instanceof HTMLFormElement) ||
+!form.matches(".order-reply")
+) {
+return;
+}
+
+event.preventDefault();
+
+const card = form.closest(".order-card");
+const orderId = card?.dataset.id;
+const delivery = form.elements.namedItem("delivery").value;
+
+if (!orderId || !["packed", "shipped", "delivered"].includes(delivery)) {
+setStatus(
+dashboardStatus,
+"Please choose a valid delivery status.",
+"error",
+);
+return;
+}
+
+const submitButton = form.querySelector('button[type="submit"]');
+submitButton.disabled = true;
+submitButton.textContent = "Saving...";
+
+try {
+await api("/api/admin/update", {
+method: "POST",
+body: JSON.stringify({ orderId, delivery }),
+});
+
+
+setStatus(dashboardStatus, "Delivery status saved!", "success");
+await loadOrders();
+
+
+} catch (error) {
+setStatus(
+dashboardStatus,
+error.message || "Unable to save delivery status.",
+"error",
+);
+} finally {
+submitButton.disabled = false;
+submitButton.textContent = "Save status";
+}
+});
+
+        let feedbackPage = 1;
+        let feedbackRequest = 0;
+
+        function clearFeedback() {
+          feedbackRequest++;
+          feedbackPage = 1;
+          $("#feedback-list").replaceChildren();
+          $("#feedback-status").textContent = "";
+          $("#feedback-role").value = "all";
+          $("#feedback-page").textContent = "Page 1";
+          $("#feedback-previous").disabled = true;
+          $("#feedback-next").disabled = true;
+          $("#refresh-feedback").disabled = false;
+        }
+
+        async function loadFeedback(page = 1) {
+          if (!adminToken || dashboard.hidden) return;
+          const request = ++feedbackRequest;
+          const role = $("#feedback-role").value;
+          const list = $("#feedback-list");
+          const status = $("#feedback-status");
+          $("#refresh-feedback").disabled = true;
+          $("#feedback-previous").disabled = true;
+          $("#feedback-next").disabled = true;
+          list.replaceChildren();
+          setStatus(status, "Loading feedback...");
+          try {
+            const data = await api("/api/admin/feedback?" + new URLSearchParams({ role, page: String(page) }));
+            if (request !== feedbackRequest || dashboard.hidden || !adminToken) return;
+            feedbackPage = data.page;
+            const entries = Array.isArray(data.feedback) ? data.feedback : [];
+            for (const entry of entries) {
+              const card = document.createElement("article");
+              card.className = "admin-data-item";
+              const heading = document.createElement("strong");
+              heading.textContent = entry.name + " (" + (entry.role === "buyer" ? "Buyer" : "Seller") + ")";
+              const meta = document.createElement("small");
+              meta.textContent = "Rating: " + entry.rating + "/5 | " + formatDate(entry.created_at);
+              const message = document.createElement("p");
+              message.style.whiteSpace = "pre-wrap";
+              message.style.overflowWrap = "anywhere";
+              message.textContent = entry.message;
+              card.append(heading, meta, message);
+              list.appendChild(card);
+            }
+            $("#feedback-page").textContent = "Page " + feedbackPage;
+            $("#feedback-previous").disabled = feedbackPage <= 1;
+            $("#feedback-next").disabled = !data.hasMore;
+            setStatus(status, entries.length ? entries.length + " feedback submission(s) loaded." : "No feedback found.", "info");
+          } catch (error) {
+            if (request === feedbackRequest && adminToken && !dashboard.hidden)
+              setStatus(status, error.message || "Unable to load feedback.", "error");
+          } finally {
+            if (request === feedbackRequest) $("#refresh-feedback").disabled = false;
+          }
+        }
+
+        $("#refresh-feedback").addEventListener("click", () => loadFeedback(feedbackPage));
+        $("#feedback-role").addEventListener("change", () => loadFeedback(1));
+        $("#feedback-previous").addEventListener("click", () => loadFeedback(Math.max(1, feedbackPage - 1)));
+        $("#feedback-next").addEventListener("click", () => loadFeedback(feedbackPage + 1));
+
+        // INK Admin Studio navigation and authenticated data.
+        (() => {
+          const dashboard = document.querySelector("#dashboard");
+          const nav = document.querySelector("#admin-section-nav");
+          if (!dashboard || !nav) return;
+
+          const tabs = [...nav.querySelectorAll("[data-admin-tab]")];
+          const views = [...dashboard.querySelectorAll("[data-admin-view]")];
+          const ordersPanel = dashboard.querySelector(".admin-panel");
+          let loaded = false;
+
+          function esc(value) {
+            return String(value ?? "").replace(/[&<>"']/g, c => ({
+              "&": "&amp;", "<": "&lt;", ">": "&gt;",
+              '"': "&quot;", "'": "&#39;"
+            })[c]);
+          }
+
+          function showView(name) {
+            views.forEach(view => {
+              view.hidden = view.dataset.adminView !== name;
+            });
+
+            if (ordersPanel) ordersPanel.hidden = name !== "orders";
+
+            tabs.forEach(tab => {
+              tab.setAttribute("aria-selected", String(tab.dataset.adminTab === name));
+            });
+
+            if (name === "feedback") loadFeedback(1);
+
+            if (name === "orders" && typeof loadOrders === "function") {
+              loadOrders();
+            }
+          }
+
+          nav.addEventListener("click", event => {
+            const tab = event.target.closest("[data-admin-tab]");
+            if (tab) showView(tab.dataset.adminTab);
+          });
+
+          dashboard.addEventListener("click", event => {
+            const button = event.target.closest("[data-admin-go]");
+            if (button) showView(button.dataset.adminGo);
+          });
+
+          async function loadData() {
+            try {
+              const data = await api("/api/admin/data");
+              const stats = data.stats || {};
+
+              const values = [
+                ["Products / listings", stats.productCount ?? stats.listings ?? (data.products || []).length],
+                ["Sellers", stats.sellerCount ?? (Array.isArray(data.sellers) ? data.sellers.length : stats.sellers ?? "—")],
+                ["Buyers", stats.buyerCount ?? (Array.isArray(data.buyers) ? data.buyers.length : stats.buyers ?? "—")],
+                ["Orders", stats.orderCount ?? (data.orders || []).length]
+              ];
+
+              document.querySelector("#studio-stats").innerHTML = values.map(([label, value]) =>
+                `<div class="admin-data-item"><small>${esc(label)}</small><strong>${esc(value)}</strong></div>`
+              ).join("");
+
+              const sellers = data.sellers || [];
+              document.querySelector("#studio-sellers").innerHTML = sellers.length
+                ? sellers.map(seller => {
+                    const name = seller.sellerName || seller.name || seller.fullName || "Seller";
+                    const mobile = seller.sellerMobile || seller.mobile || seller.phone || "";
+                    return `<div class="admin-data-item"><strong>${esc(name)}</strong><small>${mobile ? "Contact: " + esc(mobile) : "No contact details returned"}</small></div>`;
+                  }).join("")
+                : '<div class="admin-data-item">No seller records returned by the API.</div>';
+
+              const buyers = data.buyers || [];
+              document.querySelector("#studio-buyers").innerHTML = buyers.length
+                ? buyers.map(buyer => `<div class="admin-data-item"><strong>${esc(buyer.name || buyer.fullName || "Buyer")}</strong><small>${esc(buyer.phone || buyer.mobile || buyer.email || "No contact details returned")}</small></div>`).join("")
+                : '<div class="admin-data-item">The current API does not return a separate buyers list yet.</div>';
+
+              const messages = [];
+              (data.orders || []).forEach(order => {
+                (order.messages || []).forEach(message => {
+                  messages.push({
+                    ...message,
+                    orderId: order.orderId || order.id || order._id
+                  });
+                });
+              });
+
+              messages.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+
+              document.querySelector("#studio-messages").innerHTML = messages.length
+                ? messages.map(message => `<div class="admin-data-item">
+                    <strong>${esc(message.from === "admin" ? "Admin reply" : "Customer message")}</strong>
+                    <small>Order: ${esc(message.orderId || "—")} · ${esc(message.createdAt ? new Date(message.createdAt).toLocaleString() : "")}</small>
+                    <p>${esc(message.text || message.message || "")}</p>
+                    ${message.from === "admin" ? "" : `<form class="studio-reply" data-order-id="${esc(message.orderId || "")}">
+                      <label>Reply<textarea name="reply" required maxlength="500" rows="3" style="display:block;width:100%;margin-top:8px;padding:10px;border:1px solid var(--sakura-border);border-radius:10px;background:transparent;color:inherit"></textarea></label>
+                      <div class="admin-studio-actions"><button type="submit">Send reply</button></div>
+                    </form>`}
+                  </div>`).join("")
+                : '<div class="admin-data-item">No messages were returned for the loaded orders.</div>';
+
+              document.querySelector("#studio-message-status").textContent = "Admin data loaded.";
+              loaded = true;
+            } catch (error) {
+              document.querySelector("#studio-stats").innerHTML =
+                '<div class="admin-data-item">Could not load data. Check the admin data API and authentication.</div>';
+              document.querySelector("#studio-message-status").textContent = "Unable to load messages.";
+              console.error("Admin Studio data load failed:", error);
+            }
+          }
+
+          document.querySelector("#studio-messages").addEventListener("submit", async event => {
+            const form = event.target.closest(".studio-reply");
+            if (!form) return;
+            event.preventDefault();
+
+            const button = form.querySelector('button[type="submit"]');
+            const text = new FormData(form).get("reply").toString().trim();
+            if (!text) return;
+
+            button.disabled = true;
+
+            try {
+              await api("/api/admin/reply", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ orderId: form.dataset.orderId, text })
+              });
+
+              document.querySelector("#studio-message-status").textContent = "Reply saved.";
+              await loadData();
+            } catch (error) {
+              document.querySelector("#studio-message-status").textContent = "Reply failed. Check the admin reply API.";
+              button.disabled = false;
+              console.error("Admin reply failed:", error);
+            }
+          });
+
+          const observer = new MutationObserver(() => {
+            if (!dashboard.hidden && !loaded) loadData();
+          });
+
+          observer.observe(dashboard, {
+            attributes: true,
+            attributeFilter: ["hidden"]
+          });
+        })();
+        // INK Admin Studio enhancements: seller/product editing and safe buyer/order summaries.
+        const studioSellers = document.querySelector("#studio-sellers");
+        const sellerEditor = document.querySelector("#seller-editor");
+        function moneyText(value) {
+          const n = Number(value);
+          return Number.isFinite(n) ? `₹${n.toLocaleString("en-IN")}` : "—";
+        }
+        function renderSellerRecords(sellers, products) {
+          const byId = new Map((products || []).map(p => [String(p.id || p._id), p]));
+          if (!studioSellers) return;
+          studioSellers.innerHTML = sellers.length ? sellers.map((seller, index) => {
+            const product = byId.get(String(seller.listingId)) || {};
+            const id = String(product.id || product._id || seller.listingId || "");
+            return `<article class="admin-data-item">
+              <strong>${esc(seller.sellerName || "Seller")}</strong>
+              <small>Contact: ${esc(seller.sellerMobile || "Not provided")} · Listing: ${esc(id || "—")}</small>
+              <p>${esc(product.name || "Listing details unavailable")} · ${esc(moneyText(product.price))} · Stock ${esc(product.stock ?? "—")}</p>
+              <div class="admin-studio-actions"><button type="button" data-edit-listing="${esc(id)}">Edit listing</button></div>
+            </article>`;
+          }).join("") : '<div class="admin-data-item">No seller records returned by the API.</div>';
+        }
+        if (studioSellers) studioSellers.addEventListener("click", async event => {
+          const button = event.target.closest("[data-edit-listing]");
+          if (!button) return;
+          try {
+            const data = await api("/api/admin/data");
+            const id = button.dataset.editListing;
+            const product = (data.products || []).find(p => String(p.id || p._id) === id);
+            if (!product || !sellerEditor) throw new Error("Listing details could not be loaded.");
+            sellerEditor.hidden = false;
+            sellerEditor.innerHTML = `<strong>Edit listing</strong>
+              <form id="listing-edit-form" data-listing-id="${esc(id)}" style="display:grid;gap:10px;margin-top:12px">
+                <label>Product title<input class="admin-input" name="name" maxlength="80" required value="${esc(product.name || "")}"></label>
+                <label>Price (₹)<input class="admin-input" name="price" type="number" min="1" max="1000000" required value="${esc(product.price ?? "")}"></label>
+                <label>Stock<input class="admin-input" name="stock" type="number" min="0" max="999" required value="${esc(product.stock ?? 0)}"></label>
+                <label>Condition<select class="admin-select" name="condition"><option ${product.condition === "New" ? "selected" : ""}>New</option><option ${product.condition === "Like New" ? "selected" : ""}>Like New</option><option ${product.condition === "Good" ? "selected" : ""}>Good</option><option ${product.condition === "Fair" ? "selected" : ""}>Fair</option></select></label>
+                <label>Image URL (optional)<input class="admin-input" name="image" maxlength="2000" value="${esc(/^data:image\//i.test(product.image || "") ? "" : (product.image || product.imageUrl || ""))}" placeholder="${/^data:image\//i.test(product.image || "") ? "Seller photo is kept — paste an https URL to replace it" : "https://…"}"></label>
+                ${product.image ? `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="clearImage" value="1"> Remove current photo</label>` : ""}
+                <label>Description<textarea class="admin-reply-text" name="description" maxlength="500" rows="3">${esc(product.description || "")}</textarea></label>
+                <div class="admin-studio-actions"><button type="submit">Save to database</button><button type="button" id="cancel-listing-edit">Cancel</button></div>
+                <p role="status" id="listing-edit-status"></p>
+              </form>`;
+            sellerEditor.scrollIntoView({behavior:"smooth",block:"center"});
+          } catch (error) { setStatus(dashboardStatus, error.message || "Unable to edit listing.", "error"); }
+        });
+        if (sellerEditor) sellerEditor.addEventListener("click", event => {
+          if (event.target.id === "cancel-listing-edit") sellerEditor.hidden = true;
+        });
+        if (sellerEditor) sellerEditor.addEventListener("submit", async event => {
+          const form = event.target.closest("#listing-edit-form");
+          if (!form) return;
+          event.preventDefault();
+          const button = form.querySelector('[type="submit"]'); button.disabled = true;
+          const payload = Object.fromEntries(new FormData(form).entries());
+          payload.price = Number(payload.price); payload.stock = Number(payload.stock);
+          try {
+            await api("/api/admin/update-product", {method:"POST",body:JSON.stringify({id:form.dataset.listingId, ...payload})});
+            form.querySelector("#listing-edit-status").textContent = "Saved to the MySQL database.";
+            await loadStudioData();
+          } catch (error) { form.querySelector("#listing-edit-status").textContent = error.message || "Save failed."; }
+          finally { button.disabled = false; }
+        });
+        async function loadStudioData() {
+          const data = await api("/api/admin/data");
+          const stats = data.stats || {};
+          const values = [["Products / listings", stats.productCount ?? (data.products || []).length], ["Sellers", stats.sellerCount ?? (data.sellers || []).length], ["Buyers", stats.buyerCount ?? (data.buyers || []).length], ["Orders", stats.orderCount ?? (data.orders || []).length]];
+          document.querySelector("#studio-stats").innerHTML = values.map(([label,value]) => `<div class="admin-data-item"><small>${esc(label)}</small><strong>${esc(value)}</strong></div>`).join("");
+          renderSellerRecords(data.sellers || [], data.products || []);
+          const buyers = data.buyers || [];
+          document.querySelector("#studio-buyers").innerHTML = buyers.length ? buyers.map(b => `<div class="admin-data-item"><strong>${esc(b.name || "Buyer")}</strong><small>${esc(b.phone || "No phone")} · ${esc(b.orderCount || 1)} order(s)</small></div>`).join("") : '<div class="admin-data-item">No buyer records returned.</div>';
+          const messages=[]; (data.orders||[]).forEach(o=>(o.messages||[]).forEach(m=>messages.push({...m,orderId:o.id||o.orderId||o._id})));
+          messages.sort((a,b)=>new Date(b.createdAt||0)-new Date(a.createdAt||0));
+          document.querySelector("#studio-messages").innerHTML = messages.length ? messages.map(m=>`<div class="admin-data-item"><strong>${esc(m.from === "admin" ? "Admin reply" : "Customer message")}</strong><small>Order: ${esc(m.orderId||"—")} · ${esc(m.createdAt ? new Date(m.createdAt).toLocaleString() : "")}</small><p>${esc(m.text||m.message||"")}</p>${m.from === "admin" ? "" : `<form class="studio-reply" data-order-id="${esc(m.orderId||"")}"><label>Reply<textarea name="reply" required maxlength="500" rows="3" class="admin-reply-text"></textarea></label><div class="admin-studio-actions"><button type="submit">Send reply</button></div></form>`}</div>`).join("") : '<div class="admin-data-item">No messages returned for loaded orders.</div>';
+          document.querySelector("#studio-message-status").textContent = "Admin data loaded.";
+        }
+        // Replace initial renderer with the shared loader after successful authentication.
+        const originalLoadData = typeof loadData === "function" ? loadData : null;
+        const studioMessages = document.querySelector("#studio-messages");
+        if (studioMessages) studioMessages.addEventListener("submit", async event => {
+          const form = event.target.closest(".studio-reply"); if (!form) return;
+          event.preventDefault(); const button=form.querySelector('[type="submit"]'); button.disabled=true;
+          const textValue=String(new FormData(form).get("reply")||"").trim();
+          try { await api("/api/admin/reply", {method:"POST",body:JSON.stringify({orderId:form.dataset.orderId,text:textValue})}); document.querySelector("#studio-message-status").textContent="Reply saved."; await loadStudioData(); }
+          catch(error){ document.querySelector("#studio-message-status").textContent=error.message||"Reply failed."; }
+          finally { button.disabled=false; }
+        });
+        const studioObserver = new MutationObserver(() => { if (!dashboard.hidden) loadStudioData().catch(error => console.error("Studio load failed", error)); });
+        studioObserver.observe(dashboard,{attributes:true,attributeFilter:["hidden"]});
+
+        document.addEventListener("visibilitychange", () => {
+          if (document.hidden) return;
+          if (adminToken && !requestInProgress) loadOrders();
+        });
+      })();
+    </script>
+  </body>
+</html>
